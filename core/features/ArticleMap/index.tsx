@@ -346,11 +346,12 @@ export default function ArticleMap({ articles }: Props) {
                   <path
                     d={e.d}
                     stroke={e.color}
-                    strokeWidth={highlight ? 1.8 : 1}
-                    strokeDasharray={
-                      highlight ? 'none' : camera.k < 0.14 ? 'none' : '4 2'
+                    strokeWidth={
+                      (highlight ? 1.8 : camera.k < 0.14 ? 0.85 : 1) / camera.k
                     }
-                    vectorEffect="non-scaling-stroke"
+                    strokeDasharray={
+                      highlight ? 'none' : `${3.5 / camera.k} ${2 / camera.k}`
+                    }
                     fill="none"
                   />
                   <circle
