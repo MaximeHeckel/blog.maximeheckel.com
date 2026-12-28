@@ -45,4 +45,5 @@ export function generateArticleCatalog(root) {
   }
 
   if (previous !== serialized) writeFileSync(output, serialized);
+  return catalog;
 }

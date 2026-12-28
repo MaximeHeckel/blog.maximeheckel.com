@@ -3,7 +3,6 @@ import { getFileBySlug, getFiles } from 'lib/mdx';
 import { getTweets } from 'lib/tweets';
 import { GetStaticProps, GetStaticPaths } from 'next';
 import { MDXRemote } from 'next-mdx-remote';
-import { useRouter } from 'next/router';
 import { FrontMatterPost } from 'types/post';
 import { NewTweet } from 'types/tweet';
 
@@ -12,18 +11,12 @@ import Tweet from '@core/components/Tweet';
 import { BlogPost } from '@core/features/BlogPost';
 
 interface BlogProps {
-  post?: FrontMatterPost;
+  post: FrontMatterPost;
   ogImage: string;
   tweets: Record<string, NewTweet>;
 }
 
 const Blog = ({ post, ogImage, tweets }: BlogProps) => {
-  const { isFallback } = useRouter();
-
-  if (isFallback || !post) {
-    return <div>Loading...</div>;
-  }
-
   const StaticTweet = ({ id }: { id: string }) => {
     return <Tweet tweet={tweets[id]} />;
   };
@@ -52,7 +45,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
         slug: p.replace(/\.mdx/, ''),
       },
     })),
-    fallback: true,
+    fallback: false,
   };
 };
 

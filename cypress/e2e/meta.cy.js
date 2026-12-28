@@ -54,6 +54,7 @@ describe('SEO: Verify meta tag integrity', () => {
 
     cy.get('meta[property="og:url"]').should('have.attr', 'content');
     cy.get('link[rel="canonical"]').should('have.attr', 'href');
+    cy.get('link[type="text/markdown"]').should('not.exist');
   });
 
   it('has all the meta tags and the expected canonical url set in the blog post head', () => {
@@ -117,5 +118,53 @@ describe('SEO: Verify meta tag integrity', () => {
     cy.get('link[rel="canonical"]')
       .should('have.attr', 'href')
       .and('contain', '/posts/migrating-to-nextjs/');
+    cy.get('link[rel="alternate"][type="text/markdown"]').should(
+      'have.attr',
+      'href',
+      'https://blog.maximeheckel.com/posts/migrating-to-nextjs.md'
+    );
+  });
+});
+
+describe('Article formats', () => {
+  const post = '/posts/migrating-to-nextjs';
+
+  for (const accept of ['text/markdown', 'text/markdown, text/html;q=0.5']) {
+    it(`serves the static Markdown for ${accept}`, () => {
+      cy.request(`${post}.md`).then(({ body }) => {
+        expect(body).to.include('# Migrating to Next.js');
+        cy.request({
+          url: `${post}/?from=feed`,
+          headers: { accept },
+          followRedirect: false,
+        }).then((response) => {
+          expect(response.status).to.equal(200);
+          expect(response.headers['content-type']).to.include('text/markdown');
+          expect(response.headers.vary).to.match(/\bAccept\b(?!-)/i);
+          expect(response.body).to.equal(body);
+        });
+      });
+    });
+  }
+
+  for (const accept of [
+    '*/*',
+    'text/html, text/markdown;q=0.5',
+    'text/markdown;q=0, */*',
+  ]) {
+    it(`keeps HTML for ${accept}`, () => {
+      cy.request({ url: `${post}/`, headers: { accept } })
+        .its('headers.content-type')
+        .should('include', 'text/html');
+    });
+  }
+
+  it('returns 404 for missing Markdown articles', () => {
+    cy.request({
+      url: '/posts/nonexistent-article.md',
+      failOnStatusCode: false,
+    })
+      .its('status')
+      .should('equal', 404);
   });
 });
