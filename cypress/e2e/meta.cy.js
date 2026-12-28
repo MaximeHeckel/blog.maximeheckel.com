@@ -54,6 +54,10 @@ describe('SEO: Verify meta tag integrity', () => {
 
     cy.get('meta[property="og:url"]').should('have.attr', 'content');
     cy.get('link[rel="canonical"]').should('have.attr', 'href');
+    cy.get('head link[rel="describedby"][href="/llms.txt"]').should(
+      'have.length',
+      1
+    );
     cy.get('link[type="text/markdown"]').should('not.exist');
   });
 
@@ -118,6 +122,10 @@ describe('SEO: Verify meta tag integrity', () => {
     cy.get('link[rel="canonical"]')
       .should('have.attr', 'href')
       .and('contain', '/posts/migrating-to-nextjs/');
+    cy.get('head link[rel="describedby"][href="/llms.txt"]').should(
+      'have.length',
+      1
+    );
     cy.get('link[rel="alternate"][type="text/markdown"]').should(
       'have.attr',
       'href',
