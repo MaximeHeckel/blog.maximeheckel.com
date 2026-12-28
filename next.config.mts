@@ -85,9 +85,21 @@ const output = withBundleAnalyzer({
     return config;
   },
   async rewrites() {
-    // Missing files must not fall through to the HTML page's SSG fallback.
     return {
-      afterFiles: [{ source: '/posts/:slug.md', destination: '/404/' }],
+      beforeFiles: [
+        {
+          source: '/posts/:slug/',
+          // Only opt in when Markdown is the first, unweighted choice.
+          has: [
+            {
+              type: 'header',
+              key: 'accept',
+              value: 'text/markdown(?:\\s*,.*)?',
+            },
+          ],
+          destination: '/posts/:slug.md',
+        },
+      ],
     };
   },
   async headers() {

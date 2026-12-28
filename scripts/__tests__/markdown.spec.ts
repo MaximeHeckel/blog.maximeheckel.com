@@ -10,14 +10,8 @@ import {
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import {
-  getRewrittenUrl,
-  unstable_doesMiddlewareMatch,
-} from 'next/experimental/testing/server';
-import { NextRequest } from 'next/server';
 import { expect, it } from 'vitest';
 
-import { config, proxy } from '../../proxy';
 import { articleMarkdown, generateMarkdown } from '../generate-markdown.js';
 
 const article = {
@@ -88,22 +82,4 @@ ${example}
   expect(text).toContain(
     '[^1]: A [reference](https://blog.maximeheckel.com/reference/).'
   );
-});
-
-it.each([
-  ['text/markdown', true],
-  ['text/markdown, text/html;q=0.5', true],
-  ['text/markdown;q=0, */*', false],
-  ['text/html, text/markdown;q=0.5', false],
-  ['text/html, */*', false],
-  ['*/*', false],
-] as const)('negotiates Accept %s on article URLs only', (accept, markdown) => {
-  const headers = { accept };
-  const matches = (url: string) =>
-    unstable_doesMiddlewareMatch({ config, url, headers });
-  expect(matches(url + '.md')).toBe(false);
-  expect(matches('/glossary/')).toBe(false);
-  const request = new NextRequest(url + '/?from=feed', { headers });
-  const result = matches(request.url) ? getRewrittenUrl(proxy(request)) : null;
-  expect(result).toBe(markdown ? url + '.md?from=feed' : null);
 });
