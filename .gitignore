@@ -78,3 +78,7 @@ twitter_video_out/
 
 .pnpm-store/
 /styled-system/
+
+# Generated from the MDX articles at startup and build time
+/public/llms.txt
+/public/posts/*.md

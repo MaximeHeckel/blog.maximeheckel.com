@@ -7,6 +7,7 @@ import {
   useReducedMotion,
   useScroll,
 } from 'motion/react';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { css } from 'styled-system/css';
@@ -250,6 +251,13 @@ const BlogPost = ({ children, frontMatter, ogImage }: Props) => {
 
   return (
     <Main>
+      <Head>
+        <link
+          rel="alternate"
+          type="text/markdown"
+          href={`${siteConfig.url}/posts/${slug}.md`}
+        />
+      </Head>
       <Seo
         title={title}
         seoTitle={seoTitle}

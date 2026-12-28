@@ -4,12 +4,14 @@ import { fileURLToPath } from 'url';
 import bundleAnalyzer from '@next/bundle-analyzer';
 
 import { generateArticleCatalog } from './scripts/generate-article-catalog.js';
+import { generateMarkdown } from './scripts/generate-markdown.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Refresh static Ask metadata for both development startup and production builds.
-generateArticleCatalog(__dirname);
+// Generate both formats from the same article list in development and production.
+const articles = generateArticleCatalog(__dirname);
+generateMarkdown(__dirname, articles);
 
 const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
@@ -82,11 +84,21 @@ const output = withBundleAnalyzer({
 
     return config;
   },
+  async rewrites() {
+    // Missing files must not fall through to the HTML page's SSG fallback.
+    return {
+      afterFiles: [{ source: '/posts/:slug.md', destination: '/404/' }],
+    };
+  },
   async headers() {
     return [
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      {
+        source: '/posts/:path*',
+        headers: [{ key: 'Vary', value: 'Accept' }],
       },
       {
         source: '/static/sounds/button-2.wav',

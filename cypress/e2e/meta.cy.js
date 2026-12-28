@@ -54,6 +54,7 @@ describe('SEO: Verify meta tag integrity', () => {
 
     cy.get('meta[property="og:url"]').should('have.attr', 'content');
     cy.get('link[rel="canonical"]').should('have.attr', 'href');
+    cy.get('link[type="text/markdown"]').should('not.exist');
   });
 
   it('has all the meta tags and the expected canonical url set in the blog post head', () => {
@@ -117,5 +118,26 @@ describe('SEO: Verify meta tag integrity', () => {
     cy.get('link[rel="canonical"]')
       .should('have.attr', 'href')
       .and('contain', '/posts/migrating-to-nextjs/');
+    cy.get('link[rel="alternate"][type="text/markdown"]').should(
+      'have.attr',
+      'href',
+      'https://blog.maximeheckel.com/posts/migrating-to-nextjs.md'
+    );
+  });
+
+  it('serves the advertised Markdown when requested at the article URL', () => {
+    cy.request('/posts/migrating-to-nextjs.md').then(({ body }) => {
+      expect(body).to.include('# Migrating to Next.js');
+      cy.request({
+        url: '/posts/migrating-to-nextjs/',
+        headers: { Accept: 'text/markdown' },
+        followRedirect: false,
+      }).then((response) => {
+        expect(response.status).to.equal(200);
+        expect(response.headers['content-type']).to.include('text/markdown');
+        expect(response.headers.vary).to.match(/\bAccept\b(?!-)/i);
+        expect(response.body).to.equal(body);
+      });
+    });
   });
 });
