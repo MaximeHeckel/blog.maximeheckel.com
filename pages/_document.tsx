@@ -55,6 +55,7 @@ class MyDocument extends Document {
           />
           <script dangerouslySetInnerHTML={{ __html: syncFavicon }} />
           <link rel="alternate" type="application/rss+xml" href="/rss.xml" />
+          <link rel="describedby" href="/llms.txt" />
           <link
             rel="webmention"
             href="https://webmention.io/blog.maximeheckel.com/webmention"
