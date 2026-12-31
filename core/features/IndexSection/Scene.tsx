@@ -85,6 +85,41 @@ export const HalftoneEffect = ({ pixelSize = 4.0 }: { pixelSize?: number }) => {
 
 extend({ SimMaterial: SimulationMaterial, DepthOfFieldMaterial });
 
+// Extend the frustum above the existing picture instead of zooming the
+// particles when the drawing buffer gains an overscan strip.
+const HeroCamera = () => {
+  const camera = useRef<THREE.PerspectiveCamera>(null);
+  const { width, height } = useThree((state) => state.size);
+  const canvas = useThree((state) => state.gl.domElement);
+
+  useLayoutEffect(() => {
+    const current = camera.current;
+    if (!current || width <= 0 || height <= 0) return;
+
+    const overscan =
+      parseFloat(
+        getComputedStyle(canvas).getPropertyValue('--home-hero-overscan')
+      ) || 0;
+    const baseHeight = Math.max(1, height - overscan);
+    if (overscan > 0) {
+      current.setViewOffset(width, baseHeight, 0, -overscan, width, height);
+    } else {
+      current.aspect = width / height;
+      current.clearViewOffset();
+    }
+  }, [canvas, height, width]);
+
+  return (
+    <PerspectiveCamera
+      ref={camera}
+      makeDefault
+      manual
+      position={[0, 0, 4]}
+      fov={75}
+    />
+  );
+};
+
 const ParticleLemniscate = ({
   isActive,
   shouldReduceMotion,
@@ -248,7 +283,7 @@ const ParticleLemniscate = ({
         far={1}
       />
 
-      <PerspectiveCamera makeDefault position={[0, 0, 4]} fov={75} />
+      <HeroCamera />
       <group position={[0, 0.75, 0]} rotation={[0, 0, -Math.PI * 0.065]}>
         <points>
           <bufferGeometry>
@@ -370,7 +405,9 @@ export const Scene = () => {
 
         // Keep the drawing buffer and camera stable while mobile chrome moves.
         '@media (hover: none) and (pointer: coarse)': {
-          height: 'min(110svh, 950px)',
+          height: 'calc(min(110svh, 950px) + var(--home-hero-overscan, 0px))',
+          maskImage:
+            'linear-gradient(to bottom, black calc(50% + var(--home-hero-overscan, 0px) / 2), transparent 100%)',
         },
       }}
     >

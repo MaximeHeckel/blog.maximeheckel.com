@@ -45,7 +45,7 @@ const Dock = () => {
       if (isHomePage) {
         document.getElementById('index')?.scrollIntoView({
           behavior: shouldReduceMotion || isMobile ? 'auto' : 'smooth',
-          block: 'center',
+          block: 'start',
         });
       } else {
         navigateWithViewTransition('/');

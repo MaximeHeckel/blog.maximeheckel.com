@@ -1,4 +1,5 @@
 import { HERO_THEME_COLOR, PAGE_THEME_COLOR } from 'lib/browserTheme';
+import { homeHeroOverscanBoot } from 'lib/homeHeroOverscan';
 import Document, { Html, Head, Main, NextScript } from 'next/document';
 import type { CSSProperties } from 'react';
 
@@ -80,6 +81,11 @@ class MyDocument extends Document {
         </Head>
         <body className="maximeheckel-dark">
           <Main />
+          {isHomePage ? (
+            <script
+              dangerouslySetInnerHTML={{ __html: homeHeroOverscanBoot }}
+            />
+          ) : null}
           <NextScript />
         </body>
       </Html>
