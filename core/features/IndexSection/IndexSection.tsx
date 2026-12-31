@@ -33,7 +33,7 @@ const IndexSection = () => {
           id="index"
           css={{
             position: 'absolute',
-            top: 'var(--home-hero-overscan, 0px)',
+            top: 0,
             left: 0,
           }}
         />
