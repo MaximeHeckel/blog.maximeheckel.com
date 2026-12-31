@@ -87,7 +87,7 @@ body {
 
   /* Keep the dock fixed but inset its actual layout box from the sampled edge. */
   .site-dock-header {
-    top: 24px;
+    top: 12px;
     margin-top: 0;
     width: fit-content;
     max-width: 100%;
