@@ -6,6 +6,7 @@ const Header = () => {
   return (
     <Box
       as="header"
+      className="site-dock-header"
       css={{
         position: 'fixed',
         top: 0,

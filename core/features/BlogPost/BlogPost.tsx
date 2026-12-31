@@ -60,6 +60,7 @@ const Header = (props: {
   return (
     <Box
       as="header"
+      className="site-dock-header"
       css={{
         position: 'fixed',
         pointerEvents: 'none',
