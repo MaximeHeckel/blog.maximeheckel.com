@@ -78,11 +78,19 @@ body {
   display: none;
 }
 
-/* Let Safari sample the scrolling document rather than a fixed edge strip.
- * Keep the dock's initial placement, but let it scroll out with the page. */
 @media (display-mode: browser) and (hover: none) and (pointer: coarse) {
+  /* Color the document itself at its exposed edges, without a fixed strip. */
+  html,
+  body {
+    background-color: var(--browser-chrome-color, var(--background));
+  }
+
+  /* Keep the dock fixed but inset its actual layout box from the sampled edge. */
   .site-dock-header {
-    position: absolute;
+    top: 24px;
+    margin-top: 0;
+    width: fit-content;
+    max-width: 100%;
   }
 }
 
