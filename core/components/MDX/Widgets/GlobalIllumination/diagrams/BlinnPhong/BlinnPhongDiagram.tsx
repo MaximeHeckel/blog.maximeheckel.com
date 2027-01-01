@@ -1,7 +1,15 @@
 import { useId } from 'react';
 
-import { Diagram } from '../shared/Diagram';
-import { Point3, add, arrowPaths, dot, multiply } from '../shared/geometry';
+import {
+  Diagram,
+  DiagramArrow,
+  DiagramHatch,
+  type Point3,
+  add,
+  dot,
+  multiply,
+} from '@core/components/Diagram';
+
 import {
   LIGHT,
   COMPARISON_POINTS,
@@ -66,39 +74,24 @@ export default function BlinnPhongDiagram({
             .join(' ') + 'Z';
         const light = LIGHT_POSITION;
         const [lx, ly] = project(light);
-        const arrow = (from: Point3, to: Point3, color: string) => {
-          const paths = arrowPaths(project(from), project(to));
-          return (
-            <g fill={color} stroke={color} strokeWidth={1.3}>
-              <path d={paths.shaft} fill="none" />
-              <path d={paths.head} stroke="none" />
-            </g>
-          );
-        };
+        const arrow = (from: Point3, to: Point3, color: string) => (
+          <DiagramArrow from={project(from)} to={project(to)} color={color} />
+        );
+
         return (
           <g>
-            <defs>
-              <pattern
-                id={`${id}-hatch`}
-                width={3}
-                height={6}
-                patternUnits="userSpaceOnUse"
-                patternTransform="rotate(-30)"
-              >
-                <path d="M0 0V6" stroke="var(--gi-edge)" strokeWidth={0.75} />
-              </pattern>
-            </defs>
+            <DiagramHatch id={`${id}-hatch`} />
             <circle cx={cx} cy={cy} r={radius} fill="var(--background)" />
             <g>
               <path d={shadow} fill="var(--background)" />
               <path
                 d={shadow}
                 fill={`url(#${id}-hatch)`}
-                stroke="var(--gi-edge)"
+                stroke="var(--diagram-edge)"
                 strokeWidth={0.75}
               />
             </g>
-            <g fill="none" stroke="var(--gi-edge)" strokeWidth={0.75}>
+            <g fill="none" stroke="var(--diagram-edge)" strokeWidth={0.75}>
               {(['xy', 'xz', 'yz'] as const).flatMap((plane) =>
                 Array.from({ length: 96 }, (_, i) => {
                   const vertex = (angle: number): Point3 =>
@@ -126,7 +119,7 @@ export default function BlinnPhongDiagram({
               cy={cy}
               r={radius}
               fill="none"
-              stroke="var(--gi-edge)"
+              stroke="var(--diagram-edge)"
               strokeWidth={1}
             />
             <g

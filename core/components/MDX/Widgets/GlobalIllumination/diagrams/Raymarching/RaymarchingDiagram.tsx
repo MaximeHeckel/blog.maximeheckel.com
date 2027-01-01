@@ -1,18 +1,21 @@
 import { ReactNode, useId } from 'react';
 
-import { Diagram } from '../shared/Diagram';
 import {
-  Point3,
-  Viewport,
+  Diagram,
+  DiagramBox,
+  DiagramHatch,
+  ISOMETRIC_CAMERA,
+  type Point3,
+  type Viewport,
   add,
   arc,
   arrowPaths,
   createProjection,
   mix,
   multiply,
-  visibleBoxFaces,
-} from '../shared/geometry';
-import { CAMERA, CUBE, SLAB, SURFACE_POINT } from '../shared/scene';
+} from '@core/components/Diagram';
+
+import { CUBE, SLAB, SURFACE_POINT } from '../scene';
 import { RAYS, RaymarchingState, STEPS } from './raymarchingScene';
 
 export interface RaymarchingDiagramProps {
@@ -31,12 +34,13 @@ function RaymarchingScene({
   viewport: Viewport;
 }) {
   const hatchId = useId();
-  const { eye, project, path, outline, label } = createProjection(viewport, {
-    ...CAMERA,
+  const projection = createProjection(viewport, {
+    ...ISOMETRIC_CAMERA,
     elevation: state.cameraElevation,
     zoom: state.cameraZoom,
     target: [state.cameraTargetX, state.cameraTargetY, state.cameraTargetZ],
   });
+  const { project, path, label } = projection;
   const pixelColor = emphasis(state.pixelEmphasis);
   const hemisphereColor = emphasis(state.hemisphereEmphasis);
   const lightColor = emphasis(state.lightEmphasis);
@@ -144,50 +148,19 @@ function RaymarchingScene({
 
   return (
     <>
-      <defs>
-        <pattern
-          id={hatchId}
-          width={3}
-          height={6}
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(-30)"
-        >
-          <path
-            d="M 0 0 V 6"
-            fill="none"
-            stroke="var(--gi-edge)"
-            strokeWidth={0.75}
-          />
-        </pattern>
-      </defs>
-      {[SLAB, CUBE].map((box, index) => {
-        const faces = visibleBoxFaces(box, eye);
-        return (
-          <g key={index}>
-            {faces.map((face, faceIndex) => {
-              // Shade the same-facing side of both solids.
-              const hatched = face.every((point) => point[2] === box.min[2]);
-
-              return (
-                <g key={faceIndex}>
-                  <path d={path(face, true)} fill="var(--background)" />
-                  {hatched ? (
-                    <path d={path(face, true)} fill={`url(#${hatchId})`} />
-                  ) : null}
-                </g>
-              );
-            })}
-            <path
-              d={outline(faces)}
-              fill="none"
-              stroke="var(--gi-edge)"
-              strokeWidth={1}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </g>
-        );
-      })}
+      <DiagramHatch id={hatchId} />
+      <DiagramBox
+        projection={projection}
+        box={SLAB}
+        hatchId={hatchId}
+        strokeLinecap="round"
+      />
+      <DiagramBox
+        projection={projection}
+        box={CUBE}
+        hatchId={hatchId}
+        strokeLinecap="round"
+      />
 
       <g
         fill="none"

@@ -1,6 +1,11 @@
-import type { DiagramStep } from '../shared/Diagram';
-import { Point3, intersectBox } from '../shared/geometry';
-import { CAMERA, CUBE, SURFACE_POINT } from '../shared/scene';
+import {
+  type DiagramStep,
+  ISOMETRIC_CAMERA,
+  type Point3,
+  intersectBox,
+} from '@core/components/Diagram';
+
+import { CUBE, SURFACE_POINT } from '../scene';
 
 // Keep the original sample distribution and both cube hits, displaying only
 // six rays for readability. Intersections are analytic, not depth-buffer tests:
@@ -19,11 +24,11 @@ export const RAYS = Array.from({ length: 16 }, (_, id) => {
 }).filter((ray) => ray.hit || [0, 4, 11, 15].includes(ray.id));
 
 const INITIAL_STATE = {
-  cameraElevation: CAMERA.elevation,
-  cameraZoom: CAMERA.zoom,
-  cameraTargetX: CAMERA.target[0],
-  cameraTargetY: CAMERA.target[1],
-  cameraTargetZ: CAMERA.target[2],
+  cameraElevation: ISOMETRIC_CAMERA.elevation,
+  cameraZoom: ISOMETRIC_CAMERA.zoom,
+  cameraTargetX: ISOMETRIC_CAMERA.target[0],
+  cameraTargetY: ISOMETRIC_CAMERA.target[1],
+  cameraTargetZ: ISOMETRIC_CAMERA.target[2],
   hemisphereVisibility: 0,
   normalVisibility: 0,
   raysVisibility: 0,

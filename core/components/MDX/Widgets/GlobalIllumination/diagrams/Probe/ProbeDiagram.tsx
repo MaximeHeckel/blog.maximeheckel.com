@@ -1,18 +1,21 @@
 import { useId } from 'react';
 
-import { Diagram } from '../shared/Diagram';
 import {
-  Point3,
-  Viewport,
+  Diagram,
+  DiagramBox,
+  DiagramHatch,
+  ISOMETRIC_CAMERA,
+  type Point3,
+  type Viewport,
   add,
   arc,
   arrowPaths,
   createProjection,
   dot,
   intersectBox,
-  visibleBoxFaces,
-} from '../shared/geometry';
-import { CAMERA, CUBE, SLAB, SURFACE_POINT } from '../shared/scene';
+} from '@core/components/Diagram';
+
+import { CUBE, SLAB, SURFACE_POINT } from '../scene';
 import {
   SAMPLE_AXES,
   orientSample,
@@ -40,13 +43,14 @@ function ProbeScene({
   viewport: Viewport;
 }) {
   const hatchId = useId();
-  const { project, path, outline, eye, label } = createProjection(viewport, {
-    ...CAMERA,
+  const projection = createProjection(viewport, {
+    ...ISOMETRIC_CAMERA,
     azimuth: state.cameraAzimuth,
     elevation: state.cameraElevation,
     zoom: state.cameraZoom,
     target: [state.cameraTargetX, state.cameraTargetY, state.cameraTargetZ],
   });
+  const { project, path, eye, label } = projection;
   const origin = SELECTED_PROBE.position;
   const neighbors = new Set(NEIGHBORS.map((probe) => probe.id));
   const focus = state.gather;
@@ -65,7 +69,7 @@ function ProbeScene({
   // Orbit and zoom around the selected probe without sliding it on screen.
   const initial = PROBE_STEPS[0].state;
   const reference = createProjection(viewport, {
-    ...CAMERA,
+    ...ISOMETRIC_CAMERA,
     target: [
       initial.cameraTargetX,
       initial.cameraTargetY,
@@ -98,44 +102,9 @@ function ProbeScene({
 
   return (
     <g transform={`translate(${offset[0]} ${offset[1]})`}>
-      <defs>
-        <pattern
-          id={hatchId}
-          width={3}
-          height={6}
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(-30)"
-        >
-          <path
-            d="M 0 0 V 6"
-            fill="none"
-            stroke="var(--gi-edge)"
-            strokeWidth={0.75}
-          />
-        </pattern>
-      </defs>
-      {[SLAB, CUBE].map((box, index) => {
-        const faces = visibleBoxFaces(box, eye);
-        return (
-          <g key={index}>
-            {faces.map((face, faceIndex) => (
-              <g key={faceIndex}>
-                <path d={path(face, true)} fill="var(--background)" />
-                {face.every((point) => point[2] === box.min[2]) ? (
-                  <path d={path(face, true)} fill={`url(#${hatchId})`} />
-                ) : null}
-              </g>
-            ))}
-            <path
-              d={outline(faces)}
-              fill="none"
-              stroke="var(--gi-edge)"
-              strokeWidth={1}
-              strokeLinejoin="round"
-            />
-          </g>
-        );
-      })}
+      <DiagramHatch id={hatchId} />
+      <DiagramBox projection={projection} box={SLAB} hatchId={hatchId} />
+      <DiagramBox projection={projection} box={CUBE} hatchId={hatchId} />
 
       {/* The lattice explains spatial placement, not lighting connections. */}
       <g

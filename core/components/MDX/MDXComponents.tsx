@@ -318,24 +318,26 @@ const Lightmarching = dynamic(() =>
 );
 
 const RaySphereIntersect = dynamic(() =>
-  import('./Widgets/AtmosphericScattering/RaySphereIntersect').then(
+  import('./Widgets/AtmosphericScattering/diagrams/IntersectionDiagram').then(
     (mod) => mod.RaySphereIntersect
   )
 );
 
 const RaySphereIntersectPlanet = dynamic(() =>
-  import('./Widgets/AtmosphericScattering/RaySphereIntersect').then(
+  import('./Widgets/AtmosphericScattering/diagrams/IntersectionDiagram').then(
     (mod) => mod.RaySphereIntersectPlanet
   )
 );
 
 const Density = dynamic(() =>
-  import('./Widgets/AtmosphericScattering/Density').then((mod) => mod.Density)
+  import('./Widgets/AtmosphericScattering/diagrams/SamplingDiagram').then(
+    (mod) => mod.Density
+  )
 );
 
 const LightDensity = dynamic(() =>
-  import('./Widgets/AtmosphericScattering/LightDensity').then(
-    (mod) => mod.Density
+  import('./Widgets/AtmosphericScattering/diagrams/SamplingDiagram').then(
+    (mod) => mod.LightDensity
   )
 );
 

@@ -1,13 +1,14 @@
-import { DiagramStep } from '../shared/Diagram';
 import {
-  Point2,
-  Point3,
+  type DiagramStep,
+  type Point2,
+  type Point3,
   add,
   dot,
   multiply,
   subtract,
-} from '../shared/geometry';
-import { SLAB } from '../shared/scene';
+} from '@core/components/Diagram';
+
+import { SLAB } from '../scene';
 
 export const BOUNCE_SPHERE = {
   center: [-2.6, SLAB.max[1] + 0.65, 0.2] as Point3,

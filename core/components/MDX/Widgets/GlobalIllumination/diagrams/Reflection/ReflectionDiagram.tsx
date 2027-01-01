@@ -1,29 +1,25 @@
 import { useId, useState } from 'react';
-import { styled } from 'styled-system/jsx';
 
-import { Slider } from '@core/components/Slider';
-
-import { Diagram, DiagramStep } from '../shared/Diagram';
 import {
-  Point3,
+  Diagram,
+  DiagramBox,
+  DiagramHatch,
+  DiagramLayout,
+  type DiagramStep,
+  ISOMETRIC_CAMERA,
+  type Point3,
   add,
   arrowPaths,
   createProjection,
   dot,
-  mix,
   intersectBox,
+  mix,
   multiply,
   visibleBoxFaces,
-} from '../shared/geometry';
-import { CAMERA, CUBE, SLAB, SURFACE_POINT } from '../shared/scene';
+} from '@core/components/Diagram';
+import { Slider } from '@core/components/Slider';
 
-const Root = styled('div', {
-  base: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 'var(--space-5)',
-  },
-});
+import { CUBE, SLAB, SURFACE_POINT } from '../scene';
 
 const initial = {
   viewing: 0,
@@ -34,7 +30,7 @@ const initial = {
   hitLabel: 0,
   result: 0,
   zoom: 1,
-  elevation: CAMERA.elevation,
+  elevation: ISOMETRIC_CAMERA.elevation,
   targetX: -0.45,
   targetY: 0.35,
 };
@@ -87,18 +83,16 @@ export default function ReflectionDiagram() {
   const [distance, setDistance] = useState(1.8);
 
   return (
-    <Root>
+    <DiagramLayout>
       <Diagram label="A mirror reflection at one surface point" steps={steps}>
         {(state, viewport) => {
-          const { project, path, outline, eye, label } = createProjection(
-            viewport,
-            {
-              ...CAMERA,
-              elevation: state.elevation,
-              zoom: state.zoom,
-              target: [state.targetX, state.targetY, 0.1],
-            }
-          );
+          const projection = createProjection(viewport, {
+            ...ISOMETRIC_CAMERA,
+            elevation: state.elevation,
+            zoom: state.zoom,
+            target: [state.targetX, state.targetY, 0.1],
+          });
+          const { project, path, outline, eye, label } = projection;
           const point: Point3 = [
             SURFACE_POINT[0],
             SLAB.max[1] + 0.025,
@@ -152,68 +146,39 @@ export default function ReflectionDiagram() {
           const [hx, hy] = project(tip);
           return (
             <>
-              <defs>
-                <pattern
-                  id={`${id}-hatch`}
-                  width={3}
-                  height={6}
-                  patternUnits="userSpaceOnUse"
-                  patternTransform="rotate(-30)"
-                >
+              <DiagramHatch id={`${id}-hatch`} />
+              <DiagramBox
+                projection={projection}
+                box={SLAB}
+                hatchId={`${id}-hatch`}
+                strokeLinejoin="miter"
+              />
+              <g
+                fill="none"
+                stroke="var(--diagram-edge)"
+                strokeWidth={0.75}
+                strokeLinecap="round"
+                opacity={0.65}
+              >
+                {[
+                  { x: -2.4, length: 1.2 },
+                  { x: -2.15, length: 0.65 },
+                ].map(({ x, length }, mark) => (
                   <path
-                    d="M 0 0 V 6"
-                    fill="none"
-                    stroke="var(--gi-edge)"
-                    strokeWidth={0.75}
+                    key={mark}
+                    d={path([
+                      [x, SLAB.max[1] + 0.003, -1.6 - length / 2],
+                      [x, SLAB.max[1] + 0.003, -1.6 + length / 2],
+                    ])}
                   />
-                </pattern>
-              </defs>
-              {[SLAB, CUBE].map((box, index) => {
-                const faces = visibleBoxFaces(box, eye);
-                return (
-                  <g key={index}>
-                    {faces.map((face, i) => (
-                      <g key={i}>
-                        <path d={path(face, true)} fill="var(--background)" />
-                        {face.every((vertex) => vertex[2] === box.min[2]) ? (
-                          <path
-                            d={path(face, true)}
-                            fill={`url(#${id}-hatch)`}
-                          />
-                        ) : null}
-                      </g>
-                    ))}
-                    <path
-                      d={outline(faces)}
-                      fill="none"
-                      stroke="var(--gi-edge)"
-                      strokeWidth={1}
-                    />
-                    {index === 0 ? (
-                      <g
-                        fill="none"
-                        stroke="var(--gi-edge)"
-                        strokeWidth={0.75}
-                        strokeLinecap="round"
-                        opacity={0.65}
-                      >
-                        {[
-                          { x: -2.4, length: 1.2 },
-                          { x: -2.15, length: 0.65 },
-                        ].map(({ x, length }, mark) => (
-                          <path
-                            key={mark}
-                            d={path([
-                              [x, SLAB.max[1] + 0.003, -1.6 - length / 2],
-                              [x, SLAB.max[1] + 0.003, -1.6 + length / 2],
-                            ])}
-                          />
-                        ))}
-                      </g>
-                    ) : null}
-                  </g>
-                );
-              })}
+                ))}
+              </g>
+              <DiagramBox
+                projection={projection}
+                box={CUBE}
+                hatchId={`${id}-hatch`}
+                strokeLinejoin="miter"
+              />
               <path
                 d={path(
                   pixelCorners.map((corner) => add(point, corner)),
@@ -330,6 +295,6 @@ export default function ReflectionDiagram() {
         value={distance}
         onChange={setDistance}
       />
-    </Root>
+    </DiagramLayout>
   );
 }

@@ -14,6 +14,14 @@ export interface Camera {
   span: Point2;
 }
 
+export const ISOMETRIC_CAMERA: Camera = {
+  azimuth: 225,
+  elevation: 35.264,
+  zoom: 1,
+  target: [0, -0.1, 0.1],
+  span: [9.4, 6.8],
+};
+
 export interface Box3 {
   min: Point3;
   max: Point3;
@@ -24,23 +32,31 @@ export const add = (a: Point3, b: Point3): Point3 => [
   a[1] + b[1],
   a[2] + b[2],
 ];
+
 export const subtract = (a: Point3, b: Point3): Point3 => [
   a[0] - b[0],
   a[1] - b[1],
   a[2] - b[2],
 ];
+
 export const multiply = (point: Point3, scale: number): Point3 => [
   point[0] * scale,
   point[1] * scale,
   point[2] * scale,
 ];
+
 export const dot = (a: Point3, b: Point3) =>
   a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: Point3, b: Point3): Point3 => [
+
+export const cross = (a: Point3, b: Point3): Point3 => [
   a[1] * b[2] - a[2] * b[1],
   a[2] * b[0] - a[0] * b[2],
   a[0] * b[1] - a[1] * b[0],
 ];
+
+export const normalize = (v: Point3): Point3 =>
+  multiply(v, 1 / Math.hypot(...v));
+
 export const mix = (a: Point3, b: Point3, progress: number) =>
   add(a, multiply(subtract(b, a), progress));
 
@@ -119,8 +135,10 @@ export function createProjection(viewport: Viewport, camera: Camera) {
     };
   };
 
-  return { eye, project, path, outline, label };
+  return { eye, right, up, project, path, outline, label };
 }
+
+export type Projection = ReturnType<typeof createProjection>;
 
 /** Visible solid faces, ordered back to front for SVG's painter's algorithm. */
 export function visibleBoxFaces(box: Box3, eye: Point3): Point3[][] {
