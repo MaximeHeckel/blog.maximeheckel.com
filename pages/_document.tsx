@@ -1,5 +1,7 @@
 import { HERO_THEME_COLOR, PAGE_THEME_COLOR } from 'lib/browserTheme';
+import { homeHeroOverscanBoot } from 'lib/homeHeroOverscan';
 import Document, { Html, Head, Main, NextScript } from 'next/document';
+import type { CSSProperties } from 'react';
 
 const faviconSizes = [196, 128, 96, 32, 16];
 
@@ -23,7 +25,17 @@ class MyDocument extends Document {
     const isHomePage = this.props.__NEXT_DATA__.page === '/';
 
     return (
-      <Html lang="en" className="maximeheckel-dark">
+      <Html
+        lang="en"
+        className="maximeheckel-dark"
+        style={
+          {
+            '--browser-chrome-color': isHomePage
+              ? HERO_THEME_COLOR
+              : PAGE_THEME_COLOR,
+          } as CSSProperties
+        }
+      >
         <Head>
           <meta
             name="theme-color"
@@ -69,6 +81,11 @@ class MyDocument extends Document {
         </Head>
         <body className="maximeheckel-dark">
           <Main />
+          {isHomePage ? (
+            <script
+              dangerouslySetInnerHTML={{ __html: homeHeroOverscanBoot }}
+            />
+          ) : null}
           <NextScript />
         </body>
       </Html>

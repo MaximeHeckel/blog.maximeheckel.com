@@ -74,43 +74,19 @@ body {
   margin: 0;
 }
 
-.browser-edge-top {
-  display: none;
-}
-
 @media (display-mode: browser) and (hover: none) and (pointer: coarse) {
-  .browser-edge-top {
-    display: block;
-    position: fixed;
-    top: -7px;
-    left: 0;
-    right: 0;
-    height: 12px;
-    pointer-events: none;
-
-    /* Above the scene (0), below the header (100), in the same isolated main. */
-    z-index: 1;
+  /* Color the document itself at its exposed edges, without a fixed strip. */
+  html,
+  body {
+    background-color: var(--browser-chrome-color, var(--background));
   }
 
-  /* Keep the sampled strip solid; mask only the fade below its five visible pixels. */
-  .browser-edge-top::before {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    height: 48px;
-    pointer-events: none;
-    background: inherit;
-    mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      rgb(0 0 0 / 90%) 20%,
-      rgb(0 0 0 / 65%) 40%,
-      rgb(0 0 0 / 35%) 60%,
-      rgb(0 0 0 / 10%) 80%,
-      transparent 100%
-    );
+  /* Keep the dock fixed but inset its actual layout box from the sampled edge. */
+  .site-dock-header {
+    top: 12px;
+    margin-top: 0;
+    width: fit-content;
+    max-width: 100%;
   }
 }
 

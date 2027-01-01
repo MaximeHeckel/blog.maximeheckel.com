@@ -10,8 +10,18 @@ export const useThemeColor = (isHomePage: boolean) => {
   useEffect(() => {
     const meta = document.querySelector('meta[name="theme-color"]');
     const previousThemeColor = meta?.getAttribute('content');
+    const rootStyle = document.documentElement.style;
+    const previousBackground = rootStyle.getPropertyValue(
+      '--browser-chrome-color'
+    );
 
     return () => {
+      if (previousBackground) {
+        rootStyle.setProperty('--browser-chrome-color', previousBackground);
+      } else {
+        rootStyle.removeProperty('--browser-chrome-color');
+      }
+
       if (previousThemeColor != null) {
         meta?.setAttribute('content', previousThemeColor);
       } else {
@@ -71,7 +81,9 @@ export const useThemeColor = (isHomePage: boolean) => {
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', themeColor);
+    document.documentElement.style.setProperty(
+      '--browser-chrome-color',
+      themeColor
+    );
   }, [themeColor]);
-
-  return themeColor;
 };

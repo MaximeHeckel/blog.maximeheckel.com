@@ -7,6 +7,7 @@ import { Header } from '@core/components/Header';
 import { Main } from '@core/components/Main';
 import { ArticlesSection } from '@core/features/ArticlesSection';
 import { IndexSection } from '@core/features/IndexSection';
+import { useHomeHeroOverscan } from '@core/hooks/useHomeHeroOverscan';
 
 interface Props {
   posts: Post[];
@@ -14,6 +15,7 @@ interface Props {
 
 const NewHome = (props: Props) => {
   const { posts } = props;
+  useHomeHeroOverscan();
 
   return (
     <Main>
@@ -26,6 +28,7 @@ const NewHome = (props: Props) => {
           height: 'auto',
           width: '100%',
           overflow: 'hidden',
+          paddingTop: 'var(--home-hero-overscan, 0px)',
           backgroundColor: 'var(--background)',
           borderBottomRightRadius: '4px',
           borderBottomLeftRadius: '4px',
