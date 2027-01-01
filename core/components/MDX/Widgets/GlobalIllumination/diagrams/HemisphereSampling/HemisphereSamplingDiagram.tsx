@@ -1,15 +1,17 @@
 import { useId } from 'react';
 
-import { Diagram } from '../shared/Diagram';
 import {
+  Diagram,
+  DiagramHatch,
+  type Point3,
+  type Viewport,
   arrowPaths,
   createProjection,
   dot,
   multiply,
-  Point3,
-  Viewport,
   visibleBoxFaces,
-} from '../shared/geometry';
+} from '@core/components/Diagram';
+
 import {
   HEMISPHERE_SAMPLES,
   SAMPLING_STEPS,
@@ -79,17 +81,7 @@ function SamplingScene({
 
   return (
     <g>
-      <defs>
-        <pattern
-          id={`${id}-hatch`}
-          width="3"
-          height="6"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(-30)"
-        >
-          <path d="M 0 0 V 6" stroke="var(--gi-edge)" strokeWidth="0.75" />
-        </pattern>
-      </defs>
+      <DiagramHatch id={`${id}-hatch`} />
       <text
         x={width / 2}
         y={height - 69}
@@ -124,12 +116,16 @@ function SamplingScene({
           />
         </g>
       ))}
-      <path d={projection.outline(faces)} stroke="var(--gi-edge)" fill="none" />
+      <path
+        d={projection.outline(faces)}
+        stroke="var(--diagram-edge)"
+        fill="none"
+      />
 
-      <g opacity={state.disk} fill="none" stroke="var(--gi-edge)">
+      <g opacity={state.disk} fill="none" stroke="var(--diagram-edge)">
         <path d={path(circle(1))} opacity={0.9} />
       </g>
-      <g opacity={state.lift * 0.5} stroke="var(--gi-edge)" fill="none">
+      <g opacity={state.lift * 0.5} stroke="var(--diagram-edge)" fill="none">
         {[0, Math.PI / 2].map((angle) => (
           <path
             key={angle}

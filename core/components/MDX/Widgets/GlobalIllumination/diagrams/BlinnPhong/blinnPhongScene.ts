@@ -1,15 +1,13 @@
-import { DiagramStep } from '../shared/Diagram';
 import {
-  Point3,
-  Viewport,
+  type DiagramStep,
+  type Viewport,
   createProjection,
   dot,
   mix,
   multiply,
-} from '../shared/geometry';
+  normalize,
+} from '@core/components/Diagram';
 
-export const normalize = (v: Point3): Point3 =>
-  multiply(v, 1 / Math.hypot(...v));
 export const LIGHT = normalize([-0.65, 0.75, 1]);
 export const COMPARISON_POINTS = [
   { id: 'A', normal: LIGHT, diffuse: Math.max(0, dot(LIGHT, LIGHT)) },

@@ -1,4 +1,4 @@
-import type { Point2 } from '../../GlobalIllumination/diagrams/shared/geometry';
+import type { Point2 } from '@core/components/Diagram';
 
 export const CENTER = 400;
 export const ATMOSPHERE = 115;

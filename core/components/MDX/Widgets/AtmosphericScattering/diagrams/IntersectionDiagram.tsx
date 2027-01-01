@@ -1,16 +1,17 @@
 import { useId, useState } from 'react';
 
-import { Slider } from '@core/components/Slider';
-
 import {
   Diagram,
-  DiagramStep,
-} from '../../GlobalIllumination/diagrams/shared/Diagram';
-import {
-  Point2,
-  Viewport,
-} from '../../GlobalIllumination/diagrams/shared/geometry';
-import { Arrow, Hatch, Marker, Root } from './Primitives';
+  DiagramArrow,
+  DiagramHatch,
+  DiagramLayout,
+  DiagramMarker,
+  type DiagramStep,
+  type Point2,
+  type Viewport,
+} from '@core/components/Diagram';
+import { Slider } from '@core/components/Slider';
+
 import { ATMOSPHERE, CENTER, PLANET, intersect } from './intersection';
 
 type IntersectionState = { construction: number; march: number };
@@ -48,10 +49,10 @@ function Sphere({ radius, planet }: { radius: number; planet: boolean }) {
   const hatch = useId();
 
   return (
-    <g stroke="var(--gi-edge)" fill="none">
+    <g stroke="var(--diagram-edge)" fill="none">
       {planet ? (
         <>
-          <Hatch id={hatch} />
+          <DiagramHatch id={hatch} />
           <circle r={radius} fill="var(--background)" />
           <path
             d={`M0 ${-radius} A${radius} ${radius} 0 0 1 0 ${radius} A${radius * 0.42} ${radius} 0 0 0 0 ${-radius}`}
@@ -148,7 +149,7 @@ function IntersectionScene({
       <g fill={neutral} textAnchor="middle" dominantBaseline="middle">
         <path
           d={`M${cx} ${oy + side * radius}v${side * 18}`}
-          stroke="var(--gi-edge)"
+          stroke="var(--diagram-edge)"
         />
         <text x={cx} y={labelY}>
           Atmosphere
@@ -157,7 +158,7 @@ function IntersectionScene({
           <>
             <path
               d={`M${cx - PLANET * scale * 0.8} ${oy + side * PLANET * scale * 0.6} L${cx - radius - 19} ${oy + side * radius}`}
-              stroke="var(--gi-edge)"
+              stroke="var(--diagram-edge)"
             />
             <text
               x={Math.max(36, cx - radius - 24)}
@@ -198,10 +199,10 @@ function IntersectionScene({
       ) : null}
 
       <g opacity={1 - march * 0.6}>
-        <Arrow from={[ox, oy]} to={at(length)} color={neutral} />
+        <DiagramArrow from={[ox, oy]} to={at(length)} color={neutral} />
       </g>
       <g opacity={1 - zoom}>
-        <Marker at={[ox, oy]} color={neutral} />
+        <DiagramMarker at={[ox, oy]} color={neutral} />
         <text x={ox} y={oy - 20} textAnchor="middle" fill={neutral}>
           Viewer
         </text>
@@ -221,7 +222,7 @@ function IntersectionScene({
               opacity={construction}
             />
           ) : null}
-          <Marker at={entry} />
+          <DiagramMarker at={entry} />
           <text
             x={entry[0] - 8}
             y={entry[1] - side * 21}
@@ -231,7 +232,7 @@ function IntersectionScene({
             Entry
           </text>
           <g opacity={ground ? 0.4 + 0.6 * construction : 1}>
-            <Marker at={exit} />
+            <DiagramMarker at={exit} />
             <text
               x={exit[0] + 8}
               y={exit[1] - side * 21}
@@ -242,7 +243,7 @@ function IntersectionScene({
           </g>
           {ground ? (
             <g>
-              <Marker at={at(ground.near)} />
+              <DiagramMarker at={at(ground.near)} />
               <text
                 x={at(ground.near)[0]}
                 y={at(ground.near)[1] + side * 22}
@@ -284,7 +285,7 @@ function IntersectionDiagram({ planet }: { planet: boolean }) {
   const [angle, setAngle] = useState(10);
 
   return (
-    <Root>
+    <DiagramLayout outlineLabels>
       <Diagram
         label={
           planet
@@ -311,7 +312,7 @@ function IntersectionDiagram({ planet }: { planet: boolean }) {
         labelValue={`${angle.toFixed(1)}°`}
         onChange={setAngle}
       />
-    </Root>
+    </DiagramLayout>
   );
 }
 

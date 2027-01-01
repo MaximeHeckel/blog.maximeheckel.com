@@ -1,12 +1,14 @@
-import type { DiagramStep } from '../shared/Diagram';
 import {
-  Point3,
+  type DiagramStep,
+  ISOMETRIC_CAMERA,
+  type Point3,
   add,
   intersectBox,
   multiply,
   subtract,
-} from '../shared/geometry';
-import { CAMERA, CUBE, SLAB, SURFACE_POINT } from '../shared/scene';
+} from '@core/components/Diagram';
+
+import { CUBE, SLAB, SURFACE_POINT } from '../scene';
 
 const spacing = 1.2;
 const spline = (distance: number) => {
@@ -124,12 +126,12 @@ export const PROBE_RAYS = SAMPLE_AXES.map((_, axis) =>
 );
 
 const INITIAL = {
-  cameraAzimuth: CAMERA.azimuth,
-  cameraElevation: CAMERA.elevation,
+  cameraAzimuth: ISOMETRIC_CAMERA.azimuth,
+  cameraElevation: ISOMETRIC_CAMERA.elevation,
   cameraZoom: 1,
-  cameraTargetX: CAMERA.target[0],
-  cameraTargetY: CAMERA.target[1],
-  cameraTargetZ: CAMERA.target[2],
+  cameraTargetX: ISOMETRIC_CAMERA.target[0],
+  cameraTargetY: ISOMETRIC_CAMERA.target[1],
+  cameraTargetZ: ISOMETRIC_CAMERA.target[2],
   overview: 1,
   gather: 0,
   sampleX: 0,

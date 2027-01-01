@@ -1,22 +1,23 @@
 import { useId, useState } from 'react';
 import { styled } from 'styled-system/jsx';
 
-import { Slider } from '@core/components/Slider';
-
 import {
+  type Box3,
+  DiagramArrow,
+  DiagramBox,
   DiagramCard,
+  DiagramHatch,
+  DiagramLayout,
+  DiagramMarker,
   DiagramStage,
-} from '../../GlobalIllumination/diagrams/shared/Diagram';
-import {
-  Box3,
-  Point3,
-  Viewport,
+  ISOMETRIC_CAMERA,
+  type Point3,
+  type Viewport,
   createProjection,
   mix,
-  visibleBoxFaces,
-} from '../../GlobalIllumination/diagrams/shared/geometry';
-import { CAMERA } from '../../GlobalIllumination/diagrams/shared/scene';
-import { Arrow, Hatch, Marker, Root } from './Primitives';
+} from '@core/components/Diagram';
+import { Slider } from '@core/components/Slider';
+
 import {
   MAX_STEPS,
   densityPixel,
@@ -61,12 +62,13 @@ function SamplingScene({
   const lighting = sunAngle !== undefined;
   const compact = viewport.width < 480;
   const density = rayleighDensity(altitude);
-  const { project, path, outline, eye, label } = createProjection(viewport, {
-    ...CAMERA,
+  const projection = createProjection(viewport, {
+    ...ISOMETRIC_CAMERA,
     target: [0, lighting ? 0 : -0.28, 0],
     span: [6.3, compact ? 5.5 : 4.9],
     zoom: 1.06,
   });
+  const { project, path, label } = projection;
 
   const radians = ((sunAngle ?? 0) * Math.PI) / 180;
   const sun: Point3 = [2.7 * Math.cos(radians), 2.7 * Math.sin(radians), 0];
@@ -82,29 +84,10 @@ function SamplingScene({
 
   return (
     <>
-      <Hatch id={hatch} />
-      {[cameraLens, viewer].map((box, i) => {
-        const faces = visibleBoxFaces(box, eye);
-        return (
-          <g key={i}>
-            {faces.map((face, index) => (
-              <g key={index}>
-                <path d={path(face, true)} fill="var(--background)" />
-                {face.every((p) => p[2] === box.min[2]) ? (
-                  <path d={path(face, true)} fill={`url(#${hatch})`} />
-                ) : null}
-              </g>
-            ))}
-            <path
-              d={outline(faces)}
-              fill="none"
-              stroke="var(--gi-edge)"
-              strokeLinejoin="round"
-            />
-          </g>
-        );
-      })}
-      <Arrow
+      <DiagramHatch id={hatch} />
+      <DiagramBox projection={projection} box={cameraLens} hatchId={hatch} />
+      <DiagramBox projection={projection} box={viewer} hatchId={hatch} />
+      <DiagramArrow
         from={project(lens)}
         to={project(end)}
         color="var(--text-secondary)"
@@ -157,7 +140,7 @@ function SamplingScene({
 
       {focus ? (
         <g fill="var(--accent)">
-          <Marker at={project(focus)} />
+          <DiagramMarker at={project(focus)} />
           <text {...label(focus, sampleLabel, [-18, 32], true)}>
             {sampleLabel}
           </text>
@@ -189,7 +172,7 @@ function SamplingScene({
         </text>
         <path
           d={`M${vx} ${vy - (compact ? 30 : 42)}V${pixelY + 30}`}
-          stroke="var(--gi-edge)"
+          stroke="var(--diagram-edge)"
           strokeDasharray="2 4"
         />
         <rect
@@ -198,7 +181,7 @@ function SamplingScene({
           width={44}
           height={44}
           fill={pixel}
-          stroke="var(--gi-edge)"
+          stroke="var(--diagram-edge)"
         />
         <text x={vx} y={pixelY - 36}>
           Pixel
@@ -219,7 +202,7 @@ export function Density() {
   const [altitude, setAltitude] = useState(3.5);
 
   return (
-    <Root>
+    <DiagramLayout outlineLabels>
       <DiagramCard>
         <DiagramStage
           label="Rayleigh scattering along a view ray"
@@ -254,7 +237,7 @@ export function Density() {
           onChange={setAltitude}
         />
       </Sliders>
-    </Root>
+    </DiagramLayout>
   );
 }
 
@@ -262,7 +245,7 @@ export function LightDensity() {
   const [sunAngle, setSunAngle] = useState(35);
 
   return (
-    <Root>
+    <DiagramLayout outlineLabels>
       <DiagramCard>
         <DiagramStage
           label="Light marching toward the sun"
@@ -287,6 +270,6 @@ export function LightDensity() {
         labelValue={`${sunAngle.toFixed(1)}°`}
         onChange={setSunAngle}
       />
-    </Root>
+    </DiagramLayout>
   );
 }

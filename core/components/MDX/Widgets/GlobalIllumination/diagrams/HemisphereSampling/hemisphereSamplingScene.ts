@@ -1,13 +1,11 @@
-import { DiagramStep } from '../shared/Diagram';
-import { add, multiply, Point3 } from '../shared/geometry';
-
-const cross = (a: Point3, b: Point3): Point3 => [
-  a[1] * b[2] - a[2] * b[1],
-  a[2] * b[0] - a[0] * b[2],
-  a[0] * b[1] - a[1] * b[0],
-];
-
-const normalize = (v: Point3) => multiply(v, 1 / Math.hypot(...v));
+import {
+  type DiagramStep,
+  type Point3,
+  add,
+  cross,
+  multiply,
+  normalize,
+} from '@core/components/Diagram';
 
 /** The same helper-axis selection and basis as GI5. */
 export function samplingFrame(normal: Point3) {

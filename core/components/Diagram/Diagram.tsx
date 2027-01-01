@@ -10,13 +10,12 @@ import {
   useRef,
   useState,
 } from 'react';
-import { styled } from 'styled-system/jsx';
 
 import { IconButton } from '@core/components/Button';
-import { CardWrapper } from '@core/components/Card/Card.styles';
 import Icon from '@core/components/Icon';
 
-import { Viewport } from './geometry';
+import { Controls, DiagramCard, Stage, Status } from './Diagram.styles';
+import type { Viewport } from './geometry';
 
 export interface DiagramStep<State> {
   title: string;
@@ -24,47 +23,14 @@ export interface DiagramStep<State> {
   state: State;
 }
 
-interface DiagramProps<State extends Record<string, number>> {
+export interface DiagramProps<State extends Record<string, number>> {
   label: string;
   className?: string;
   steps: readonly [DiagramStep<State>, ...DiagramStep<State>[]];
   children: (state: State, viewport: Viewport) => ReactNode;
 }
 
-export const DiagramCard = styled(CardWrapper, {
-  base: {
-    width: '100%',
-    minWidth: 0,
-    borderRadius: '24px',
-    '--card-bg': 'oklch(from var(--card-background) 0.17 c h / 100%)',
-    '--border': '1px solid oklch(from var(--border-color) l c h / 40%)',
-    '--gi-edge':
-      'color-mix(in oklch, var(--text-primary) 60%, var(--background))',
-  },
-});
-
-const Stage = styled('div', {
-  base: {
-    width: '100%',
-    height: '490px',
-    overflow: 'visible',
-    '& > svg': {
-      display: 'block',
-      width: '100%',
-      height: '100%',
-      overflow: 'visible',
-    },
-    '& text': {
-      fontFamily: 'var(--font-mono)',
-      fontSize: '12px',
-      fontWeight: 400,
-      textTransform: 'uppercase',
-    },
-    '@media (max-width: 540px)': { height: '410px' },
-  },
-});
-
-interface DiagramStageProps extends Pick<
+export interface DiagramStageProps extends Pick<
   HTMLAttributes<HTMLDivElement>,
   'onTouchStart' | 'onTouchEnd' | 'onTouchCancel'
 > {
@@ -126,35 +92,6 @@ export function DiagramStage({
     </Stage>
   );
 }
-
-const Controls = styled('div', {
-  base: {
-    position: 'relative',
-    display: 'flex',
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-    gap: 'var(--space-3)',
-    padding: 'var(--space-3) var(--space-4)',
-    '& span': {
-      fontFamily: 'var(--font-mono)',
-      fontSize: 'var(--font-size-1)',
-      fontVariantNumeric: 'tabular-nums',
-      letterSpacing: '-1px',
-      color: 'var(--text-tertiary)',
-    },
-  },
-});
-
-const Status = styled('span', {
-  base: {
-    position: 'absolute',
-    width: '1px',
-    height: '1px',
-    overflow: 'hidden',
-    clipPath: 'inset(50%)',
-    whiteSpace: 'nowrap',
-  },
-});
 
 /** Shared step controls and animation; scene geometry remains in the caller. */
 export function Diagram<State extends Record<string, number>>({
