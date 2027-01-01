@@ -1,7 +1,9 @@
 import { animate, useInView, useReducedMotion } from 'motion/react';
 import {
+  HTMLAttributes,
   KeyboardEvent,
   ReactNode,
+  RefObject,
   TouchEvent as ReactTouchEvent,
   useEffect,
   useId,
@@ -29,7 +31,7 @@ interface DiagramProps<State extends Record<string, number>> {
   children: (state: State, viewport: Viewport) => ReactNode;
 }
 
-const Root = styled(CardWrapper, {
+export const DiagramCard = styled(CardWrapper, {
   base: {
     width: '100%',
     minWidth: 0,
@@ -44,7 +46,6 @@ const Root = styled(CardWrapper, {
 const Stage = styled('div', {
   base: {
     width: '100%',
-    touchAction: 'pan-y pinch-zoom',
     height: '490px',
     overflow: 'visible',
     '& > svg': {
@@ -62,6 +63,69 @@ const Stage = styled('div', {
     '@media (max-width: 540px)': { height: '410px' },
   },
 });
+
+interface DiagramStageProps extends Pick<
+  HTMLAttributes<HTMLDivElement>,
+  'onTouchStart' | 'onTouchEnd' | 'onTouchCancel'
+> {
+  stageRef?: RefObject<HTMLDivElement | null>;
+  label: string;
+  description: string;
+  children: (viewport: Viewport) => ReactNode;
+}
+
+/** Responsive SVG surface shared by slider-driven and stepped diagrams. */
+export function DiagramStage({
+  stageRef: externalRef,
+  label,
+  description,
+  children,
+  ...gestures
+}: DiagramStageProps) {
+  const id = useId();
+  const localRef = useRef<HTMLDivElement>(null);
+  const stageRef = externalRef ?? localRef;
+  const [viewport, setViewport] = useState<Viewport>({
+    width: 736,
+    height: 490,
+  });
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const resize = () => {
+      if (stage.clientWidth > 0 && stage.clientHeight > 0) {
+        setViewport({ width: stage.clientWidth, height: stage.clientHeight });
+      }
+    };
+
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [stageRef]);
+
+  return (
+    <Stage
+      ref={stageRef}
+      {...gestures}
+      css={
+        gestures.onTouchStart ? { touchAction: 'pan-y pinch-zoom' } : undefined
+      }
+    >
+      <svg
+        role="img"
+        aria-label={label}
+        aria-describedby={id}
+        viewBox={`0 0 ${viewport.width} ${viewport.height}`}
+      >
+        <desc id={id}>{description}</desc>
+        {children(viewport)}
+      </svg>
+    </Stage>
+  );
+}
 
 const Controls = styled('div', {
   base: {
@@ -99,7 +163,6 @@ export function Diagram<State extends Record<string, number>>({
   steps,
   children,
 }: DiagramProps<State>) {
-  const id = useId();
   const stageRef = useRef<HTMLDivElement>(null);
   const swipeRef = useRef<{ id: number; x: number; y: number } | null>(null);
   const previousRef = useRef<HTMLButtonElement>(null);
@@ -108,10 +171,6 @@ export function Diagram<State extends Record<string, number>>({
   const inView = useInView(stageRef);
   const reducedMotion = useReducedMotion();
   const [step, setStep] = useState(0);
-  const [viewport, setViewport] = useState<Viewport>({
-    width: 736,
-    height: 490,
-  });
   const [state, setState] = useState(steps[0].state);
   const currentState = useRef(state);
   const selectedStep = steps[step];
@@ -149,22 +208,6 @@ export function Diagram<State extends Record<string, number>>({
 
     stage.addEventListener('touchmove', onTouchMove, { passive: false });
     return () => stage.removeEventListener('touchmove', onTouchMove);
-  }, []);
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-
-    const resize = () => {
-      if (stage.clientWidth > 0 && stage.clientHeight > 0) {
-        setViewport({ width: stage.clientWidth, height: stage.clientHeight });
-      }
-    };
-
-    resize();
-    const observer = new ResizeObserver(resize);
-    observer.observe(stage);
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -255,27 +298,19 @@ export function Diagram<State extends Record<string, number>>({
   };
 
   return (
-    <Root className={className} depth={1} onKeyDown={onKeyDown}>
-      <Stage
-        ref={stageRef}
+    <DiagramCard className={className} depth={1} onKeyDown={onKeyDown}>
+      <DiagramStage
+        stageRef={stageRef}
+        label={label}
+        description={`${selectedStep.title}. ${selectedStep.description}`}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
         onTouchCancel={() => {
           swipeRef.current = null;
         }}
       >
-        <svg
-          role="img"
-          aria-label={label}
-          aria-describedby={`${id}-description`}
-          viewBox={`0 0 ${viewport.width} ${viewport.height}`}
-        >
-          <desc id={`${id}-description`}>
-            {selectedStep.title}. {selectedStep.description}
-          </desc>
-          {children(state, viewport)}
-        </svg>
-      </Stage>
+        {(viewport) => children(state, viewport)}
+      </DiagramStage>
       <Status role="status" aria-live="polite" aria-atomic="true">
         Step {step + 1} of {steps.length}: {selectedStep.title}.{' '}
         {selectedStep.description}
@@ -324,6 +359,6 @@ export function Diagram<State extends Record<string, number>>({
           <Icon.Arrow aria-hidden="true" />
         </IconButton>
       </Controls>
-    </Root>
+    </DiagramCard>
   );
 }
