@@ -86,6 +86,4 @@ export const useThemeColor = (isHomePage: boolean) => {
       themeColor
     );
   }, [themeColor]);
-
-  return themeColor;
 };

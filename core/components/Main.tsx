@@ -1,7 +1,7 @@
 import { ComponentProps } from 'react';
 import { styled } from 'styled-system/jsx';
 
-import { BrowserEdges } from './BrowserEdges';
+import { BrowserThemeSync } from './BrowserThemeSync';
 
 const MainContainer = styled('main', {
   base: {
@@ -16,7 +16,7 @@ export const Main = ({
   ...props
 }: ComponentProps<typeof MainContainer>) => (
   <MainContainer {...props}>
-    <BrowserEdges />
+    <BrowserThemeSync />
     {children}
   </MainContainer>
 );

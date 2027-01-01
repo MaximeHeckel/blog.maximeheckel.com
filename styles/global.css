@@ -74,10 +74,6 @@ body {
   margin: 0;
 }
 
-.browser-edge-top {
-  display: none;
-}
-
 @media (display-mode: browser) and (hover: none) and (pointer: coarse) {
   /* Color the document itself at its exposed edges, without a fixed strip. */
   html,
