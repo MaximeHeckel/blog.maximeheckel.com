@@ -130,3 +130,28 @@ it('cancels browser horizontal gestures while leaving scrolling and pinching nat
     })
   ).toBe(true);
 });
+
+it('keeps a custom caption in sync with the scene in place of reset', () => {
+  render(
+    <Diagram
+      label="Sampling"
+      steps={[
+        { title: 'First', description: 'First sample', state: { frame: 1 } },
+        { title: 'Second', description: 'Next sample', state: { frame: 2 } },
+      ]}
+      renderCaption={({ frame }) => <div>Frame {frame}</div>}
+    >
+      {() => <circle r={10} />}
+    </Diagram>
+  );
+
+  const controls = screen.getByRole('group', { name: 'Sampling steps' });
+  expect(screen.queryByRole('button', { name: 'Reset diagram' })).toBeNull();
+  expect(controls).toHaveTextContent('Frame 1');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
+  expect(controls).toHaveTextContent('Frame 2');
+
+  fireEvent.keyDown(controls, { key: 'Home' });
+  expect(controls).toHaveTextContent('Frame 1');
+});

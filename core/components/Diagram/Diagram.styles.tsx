@@ -17,7 +17,7 @@ export const DiagramCard = styled(CardWrapper, {
 export const Stage = styled('div', {
   base: {
     width: '100%',
-    height: '490px',
+    height: 'var(--diagram-height, 490px)',
     overflow: 'visible',
     '& > svg': {
       display: 'block',
@@ -31,7 +31,7 @@ export const Stage = styled('div', {
       fontWeight: 400,
       textTransform: 'uppercase',
     },
-    '@media (max-width: 540px)': { height: '410px' },
+    '@media (max-width: 540px)': { height: 'var(--diagram-height, 410px)' },
   },
 });
 
@@ -43,7 +43,8 @@ export const Controls = styled('div', {
     alignItems: 'center',
     gap: 'var(--space-3)',
     padding: 'var(--space-3) var(--space-4)',
-    '& span': {
+    '& > span[aria-hidden]': {
+      whiteSpace: 'nowrap',
       fontFamily: 'var(--font-mono)',
       fontSize: 'var(--font-size-1)',
       fontVariantNumeric: 'tabular-nums',

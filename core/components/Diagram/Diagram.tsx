@@ -26,6 +26,8 @@ export interface DiagramStep<State> {
 export interface DiagramProps<State extends Record<string, number>> {
   label: string;
   className?: string;
+  /** A caption in place of the reset button, synchronized with the animated scene. */
+  renderCaption?: (state: State) => ReactNode;
   steps: readonly [DiagramStep<State>, ...DiagramStep<State>[]];
   children: (state: State, viewport: Viewport) => ReactNode;
 }
@@ -97,6 +99,7 @@ export function DiagramStage({
 export function Diagram<State extends Record<string, number>>({
   label,
   className,
+  renderCaption,
   steps,
   children,
 }: DiagramProps<State>) {
@@ -253,17 +256,21 @@ export function Diagram<State extends Record<string, number>>({
         {selectedStep.description}
       </Status>
       <Controls role="group" aria-label={`${label} steps`}>
-        <IconButton
-          rounded
-          size="small"
-          type="button"
-          variant="tertiary"
-          aria-label="Reset diagram"
-          css={{ marginRight: 'auto' }}
-          onClick={() => navigate(0)}
-        >
-          <Icon.Repeat aria-hidden="true" />
-        </IconButton>
+        {renderCaption ? (
+          renderCaption(state)
+        ) : (
+          <IconButton
+            rounded
+            size="small"
+            type="button"
+            variant="tertiary"
+            aria-label="Reset diagram"
+            css={{ marginRight: 'auto' }}
+            onClick={() => navigate(0)}
+          >
+            <Icon.Repeat aria-hidden="true" />
+          </IconButton>
+        )}
         <IconButton
           ref={previousRef}
           rounded
