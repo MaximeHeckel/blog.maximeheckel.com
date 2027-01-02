@@ -70,6 +70,53 @@ describe('Header Tests', () => {
     cy.get(firstLink).should('have.length', 1).and('be.visible');
   });
 
+  it('keeps the active dot and section text aligned as the contents fade', () => {
+    cy.visit('/posts/lighting-that-feels-just-right/');
+    cy.wait(1000);
+    cy.get('#lighting-intuition').scrollIntoView();
+
+    const toc = 'header [aria-expanded]';
+    const firstLink = 'header a[href="#lighting-intuition"]';
+    cy.get(toc).click();
+    cy.get(firstLink).prev().should('be.visible');
+    cy.get(firstLink).should('have.css', 'transform', 'none');
+
+    const offsets = [];
+    cy.get(firstLink).then(([link]) => {
+      const panel = link.closest(toc);
+      const dot = link.previousElementSibling;
+      const measure = () => {
+        const left = panel.getBoundingClientRect().left;
+        return [
+          dot.getBoundingClientRect().left - left,
+          link.getBoundingClientRect().left - left,
+        ];
+      };
+      offsets.push(measure());
+
+      const sample = () => {
+        if (!link.isConnected) return;
+        if (panel.getAttribute('aria-expanded') === 'false') {
+          offsets.push(measure());
+        }
+        link.ownerDocument.defaultView.requestAnimationFrame(sample);
+      };
+      sample();
+    });
+
+    cy.get(toc).click(80, 18);
+    cy.get(firstLink)
+      .should('not.exist')
+      .then(() => {
+        expect(offsets.length).to.be.greaterThan(1);
+        const [initialDot, initialText] = offsets[0];
+        for (const [dot, text] of offsets) {
+          expect(dot).to.be.closeTo(initialDot, 4);
+          expect(text).to.be.closeTo(initialText, 4);
+        }
+      });
+  });
+
   it('Clicking on Index redirects to the landing page', () => {
     cy.visit('/posts/how-to-build-first-eslint-rule/');
     cy.get('[data-testid="index-link"]').click();

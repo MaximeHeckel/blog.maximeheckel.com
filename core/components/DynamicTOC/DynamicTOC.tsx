@@ -78,7 +78,6 @@ const ToC = (props: { ids: Array<{ id: string; title: string }> }) => {
             <AnimatePresence mode="popLayout">
               {debouncedActiveSection === index ? (
                 <motion.div
-                  layout="size"
                   exit={{ opacity: 0, scale: 0.5 }}
                   animate={{
                     opacity: 1,
@@ -347,19 +346,16 @@ const DynamicTOC = ({
               shouldReduceMotion
                 ? false
                 : {
-                    scale: 0.7,
                     opacity: 0,
                     filter: 'blur(5px)',
                   }
             }
             animate={{
-              scale: 1,
               opacity: 1,
               filter: 'blur(0px)',
               transition: shouldReduceMotion ? { duration: 0 } : { delay: 0.1 },
             }}
             exit={{
-              scale: shouldReduceMotion ? 1 : 0.85,
               opacity: 0,
               filter: 'blur(5px)',
             }}
