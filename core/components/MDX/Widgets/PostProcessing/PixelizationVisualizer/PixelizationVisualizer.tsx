@@ -132,17 +132,17 @@ const Cell = (props: CellProps) => {
 
         alignContent: 'center',
         borderRight: isRightBorder
-          ? '1px solid var(--blue-700)'
-          : '1px solid transparent',
+          ? 'var(--hairline-width) solid var(--blue-700)'
+          : 'var(--hairline-width) solid transparent',
         borderTop: isTopBorder
-          ? '1px solid var(--blue-700)'
-          : '1px solid transparent',
+          ? 'var(--hairline-width) solid var(--blue-700)'
+          : 'var(--hairline-width) solid transparent',
         borderBottom: isBottomBorder
-          ? '1px solid var(--blue-700)'
-          : '1px solid transparent',
+          ? 'var(--hairline-width) solid var(--blue-700)'
+          : 'var(--hairline-width) solid transparent',
         borderLeft: isLeftBorder
-          ? '1px solid var(--blue-700)'
-          : '1px solid transparent',
+          ? 'var(--hairline-width) solid var(--blue-700)'
+          : 'var(--hairline-width) solid transparent',
       }}
     />
   );
@@ -239,8 +239,8 @@ const PixelizationVisualizer = (props: { showPatterns?: boolean }) => {
         ) : null}
         <Grid
           css={{
-            borderBottom: '1px solid var(--border-color)',
-            borderRight: '1px solid var(--border-color)',
+            borderBottom: 'var(--hairline-width) solid var(--border-color)',
+            borderRight: 'var(--hairline-width) solid var(--border-color)',
             position: 'relative',
             width: '100%',
             '&::after': {
@@ -255,15 +255,15 @@ const PixelizationVisualizer = (props: { showPatterns?: boolean }) => {
                      repeating-linear-gradient(
                        to right,
                        var(--border-color) 0,
-                       var(--border-color) 1px,
-                       transparent 1px,
+                       var(--border-color) var(--hairline-width),
+                       transparent var(--hairline-width),
                        transparent calc(100% / ${WIDTH})
                      ),
                      repeating-linear-gradient(
                        to bottom,
                        var(--border-color) 0,
-                       var(--border-color) 1px,
-                       transparent 1px,
+                       var(--border-color) var(--hairline-width),
+                       transparent var(--hairline-width),
                        transparent calc(100% / ${WIDTH})
                      )
                    `,

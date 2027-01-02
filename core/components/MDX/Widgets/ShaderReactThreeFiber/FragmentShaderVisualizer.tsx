@@ -28,8 +28,8 @@ const Cell = (props: CellProps) => {
         css={{
           aspectRatio: '1 / 1',
           cursor: 'pointer',
-          borderBottom: '0.5px solid var(--gray-700)',
-          borderLeft: '0.5px solid var(--gray-700)',
+          borderBottom: 'var(--hairline-width) solid var(--gray-700)',
+          borderLeft: 'var(--hairline-width) solid var(--gray-700)',
 
           overflow: 'hidden',
         }}
@@ -245,8 +245,8 @@ const FragmentShaderVisualizer = () => {
         </Flex>
         <Grid
           css={{
-            borderTop: '0.5px solid var(--gray-700)',
-            borderRight: '0.5px solid var(--gray-700)',
+            borderTop: 'var(--hairline-width) solid var(--gray-700)',
+            borderRight: 'var(--hairline-width) solid var(--gray-700)',
             overflow: 'hidden',
             width: '100%',
           }}

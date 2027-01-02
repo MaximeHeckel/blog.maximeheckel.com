@@ -55,7 +55,7 @@ export const Viewport = styled('div', {
     overflow: 'hidden',
     borderRadius: 'inherit',
     background: 'var(--foreground)',
-    border: '1px solid var(--border-color)',
+    border: 'var(--hairline-width) solid var(--border-color)',
 
     '&[data-swipeable="true"]': {
       cursor: 'grab',

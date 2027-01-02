@@ -10,7 +10,8 @@ export const DiagramCard = styled(CardWrapper, {
     ...superellipse,
     '--corner-radius': '24px',
     '--card-bg': 'oklch(from var(--card-background) 0.17 c h / 100%)',
-    '--border': '1px solid oklch(from var(--border-color) l c h / 40%)',
+    '--border':
+      'var(--hairline-width) solid oklch(from var(--border-color) l c h / 40%)',
     '--diagram-edge':
       'color-mix(in oklch, var(--text-primary) 60%, var(--background))',
   },

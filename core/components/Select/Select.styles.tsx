@@ -10,7 +10,7 @@ export const SelectTrigger = styled(BaseSelect.Trigger, {
     padding: 'var(--space-1) var(--space-3)',
     backgroundColor: 'oklch(from var(--gray-900) l c h / var(--opacity, 0.3))',
     border:
-      'var(--thickness, 1px) solid oklch(from var(--gray-1100) l c h / 5%)',
+      'var(--thickness, var(--hairline-width)) solid oklch(from var(--gray-1100) l c h / 5%)',
     borderRadius: 'var(--border-radius-2)',
     height: '34px',
     cursor: 'pointer',
@@ -68,7 +68,7 @@ export const SelectPopup = styled(BaseSelect.Popup, {
     backgroundColor: 'oklch(from var(--gray-900) l c h / var(--opacity, 0.3))',
     backdropFilter: 'blur(var(--blur, 12px)) saturate(var(--saturate, 1.15))',
     border:
-      'var(--thickness, 1px) solid oklch(from var(--gray-1100) l c h / 15%)',
+      'var(--thickness, var(--hairline-width)) solid oklch(from var(--gray-1100) l c h / 15%)',
     color: 'var(--color-gray-900)',
     minWidth: 'var(--anchor-width)',
     transformOrigin: 'var(--transform-origin)',
@@ -87,7 +87,7 @@ export const SelectPopup = styled(BaseSelect.Popup, {
       minWidth: 'calc(var(--anchor-width) + 1rem)',
     },
 
-    outline: '1px solid var(--color-gray-300)',
+    outline: 'var(--hairline-width) solid var(--color-gray-300)',
   },
 });
 

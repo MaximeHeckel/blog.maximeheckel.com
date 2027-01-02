@@ -43,12 +43,12 @@ const CaptureLayer = styled(motion.div, {
 
     zIndex: '3',
     transformStyle: 'preserve-3d',
-    boxShadow: `1px 1px 0 1px var(--emphasis),
+    boxShadow: `1px 1px 0 var(--hairline-width) var(--emphasis),
     -1px 0 28px 0 rgb(34 33 81 / 1%), 28px 28px 28px 0 rgb(34 33 81 / 25%)`,
     transition: '0.4s ease-in-out box-shadow, 0.4s ease-in-out opacity',
 
     '&:hover': {
-      boxShadow: `1px 1px 0 1px var(--emphasis),
+      boxShadow: `1px 1px 0 var(--hairline-width) var(--emphasis),
       -1px 0 28px 0 rgba(34, 33, 81, 0.01),
       54px 54px 28px -10px rgba(34, 33, 81, 0.15)`,
     },
@@ -83,7 +83,7 @@ const Glow = styled(motion.div, {
 const Card = styled('div', {
   base: {
     borderRadius: '32px',
-    border: '1px solid var(--emphasis)',
+    border: 'var(--hairline-width) solid var(--emphasis)',
     marginBottom: '0px',
     overflow: 'hidden',
     position: 'relative',

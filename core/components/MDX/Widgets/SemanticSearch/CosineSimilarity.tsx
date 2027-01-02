@@ -263,7 +263,7 @@ const CosineSimilarity = () => {
       </Card.Body>
       <Box
         css={{
-          borderTop: '1px solid var(--border-color)',
+          borderTop: 'var(--hairline-width) solid var(--border-color)',
           padding: 'var(--space-3) var(--space-5)',
         }}
       >
