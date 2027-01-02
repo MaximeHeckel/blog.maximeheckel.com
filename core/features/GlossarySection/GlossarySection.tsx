@@ -108,7 +108,8 @@ const renderGlossaryGroup = (group: {
       css={{
         width: '100%',
         alignItems: 'start',
-        borderTop: '1px solid oklch(from var(--border-color) l c h / 45%)',
+        borderTop:
+          'var(--hairline-width) solid oklch(from var(--border-color) l c h / 45%)',
         paddingTop: 'var(--space-4)',
       }}
       gapX={4}
@@ -449,7 +450,7 @@ const GlossarySection = (props: GlossarySectionProps) => {
             <Box
               css={{
                 borderTop:
-                  '1px solid oklch(from var(--border-color) l c h / 45%)',
+                  'var(--hairline-width) solid oklch(from var(--border-color) l c h / 45%)',
                 paddingTop: 'var(--space-4)',
                 width: '100%',
               }}
@@ -465,7 +466,8 @@ const GlossarySection = (props: GlossarySectionProps) => {
         <Box
           as="section"
           css={{
-            borderTop: '1px solid oklch(from var(--border-color) l c h / 45%)',
+            borderTop:
+              'var(--hairline-width) solid oklch(from var(--border-color) l c h / 45%)',
             paddingTop: 'var(--space-4)',
           }}
         >

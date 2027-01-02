@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
-import Box from '@core/components/Box';
 import { IconButton } from '@core/components/Button';
 import Flex from '@core/components/Flex';
+import { HR } from '@core/components/HR';
 import Icon from '@core/components/Icon';
 import { ShaderPlayground } from '@core/components/MDX/Widgets/ShaderPlayground';
 import { Slider } from '@core/components/Slider';
@@ -133,15 +133,7 @@ export const CMYKHalftoneDemo = () => {
         value={pixelSize}
         onChange={setPixelSize}
       />
-      <Box
-        as="hr"
-        css={{
-          width: '100%',
-          height: '1px',
-          border: 'none',
-          backgroundColor: 'var(--border-color)',
-        }}
-      />
+      <HR as="hr" />
       <Flex
         alignItems="center"
         css={{ width: '100%' }}

@@ -110,7 +110,7 @@ export const TextureBuffer = ({ enabled = true }: { enabled?: boolean }) => {
                 borderRadius: '6px',
               }}
               style={{
-                border: `0.5px dashed ${
+                border: `var(--hairline-width) dashed ${
                   Number(item) > 0.66
                     ? 'oklch(from var(--accent) l c h / 1)'
                     : Number(item) > 0.33

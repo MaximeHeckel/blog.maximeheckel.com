@@ -16,7 +16,7 @@ export const MotionLayout = styled(DiagramLayout, {
       '--motion-gold': 'var(--orange-1100)',
       '& > div': {
         '--card-bg': 'var(--card-background)',
-        '--border': '1px solid var(--border-color)',
+        '--border': 'var(--hairline-width) solid var(--border-color)',
       },
     },
     '& > div': {
@@ -106,7 +106,7 @@ export const FrameKey = styled('span', {
         color: 'var(--text-secondary)',
         '&::before': {
           background: 'transparent',
-          border: '1px dashed currentColor',
+          border: 'var(--hairline-width) dashed currentColor',
         },
       },
     },

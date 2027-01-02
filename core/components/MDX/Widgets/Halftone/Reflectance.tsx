@@ -505,7 +505,7 @@ export const Reflectance: React.FC<ReflectanceProps> = ({
             backgroundColor:
               'oklch(from var(--gray-900) l c h / var(--opacity, 0.3))',
             border:
-              '1px solid oklch(from var(--gray-1100) l c h / var(--border-opacity, 0.1))',
+              'var(--hairline-width) solid oklch(from var(--gray-1100) l c h / var(--border-opacity, 0.1))',
           }}
         >
           <Flex gap="4" wrap="wrap">
@@ -674,7 +674,7 @@ export const Reflectance: React.FC<ReflectanceProps> = ({
                   weight="4"
                   css={{
                     display: 'block',
-                    borderBottom: '1px solid var(--gray-600)',
+                    borderBottom: 'var(--hairline-width) solid var(--gray-600)',
                     padding: 'var(--space-1) var(--space-2)',
                     fontVariantNumeric: 'tabular-nums',
                   }}
@@ -695,7 +695,7 @@ export const Reflectance: React.FC<ReflectanceProps> = ({
                           width: '12px',
                           height: '12px',
                           borderRadius: '50%',
-                          border: '1px solid var(--gray-600)',
+                          border: 'var(--hairline-width) solid var(--gray-600)',
                           flexShrink: 0,
                         }}
                       />

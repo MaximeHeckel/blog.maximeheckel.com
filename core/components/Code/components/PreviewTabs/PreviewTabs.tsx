@@ -24,7 +24,7 @@ const PreviewTabs = (props: PreviewTabsProps) => {
         background: 'var(--background)',
         minHeight: '48px',
         width: '100%',
-        borderBottom: '1px solid var(--border-color)',
+        borderBottom: 'var(--hairline-width) solid var(--border-color)',
       }}
       gap="2"
       justifyContent="space-between"
@@ -37,7 +37,7 @@ const PreviewTabs = (props: PreviewTabsProps) => {
           css={{
             cursor: 'pointer',
             '--tab-border-color': 'transparent',
-            border: '1px solid var(--tab-border-color)',
+            border: 'var(--hairline-width) solid var(--tab-border-color)',
             borderRadius: 'var(--border-radius-1)',
             height: 'var(--space-6)',
             padding: '0 var(--space-3)',
@@ -73,7 +73,7 @@ const PreviewTabs = (props: PreviewTabsProps) => {
           css={{
             cursor: 'pointer',
             '--tab-border-color': 'transparent',
-            border: '1px solid var(--tab-border-color)',
+            border: 'var(--hairline-width) solid var(--tab-border-color)',
             borderRadius: 'var(--border-radius-1)',
             height: 'var(--space-6)',
             padding: '0 var(--space-3)',

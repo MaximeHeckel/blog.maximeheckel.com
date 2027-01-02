@@ -16,7 +16,8 @@ export const StyledSwitch = styled('input', {
     cursor: 'pointer',
 
     borderRadius: 'var(--border-radius-2)',
-    border: '1px solid var(--border-color, var(--input-border))',
+    border:
+      'var(--hairline-width) solid var(--border-color, var(--input-border))',
     background: 'var(--background, var(--input-background))',
     boxShadow: 'var(--shadow, none)',
     transition: 'background 0.3s, border-color 0.3s, box-shadow 0.2s',
@@ -27,8 +28,8 @@ export const StyledSwitch = styled('input', {
       content: '""',
       display: 'block',
       position: 'absolute',
-      left: '2px',
-      top: '2px',
+      left: 'calc(3px - var(--hairline-width))',
+      top: 'calc(3px - var(--hairline-width))',
       borderRadius: '50%',
       width: '18px',
       height: '18px',

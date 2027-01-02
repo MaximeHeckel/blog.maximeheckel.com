@@ -156,7 +156,7 @@ const Dock = () => {
             <Logo alt="Logo" size={24} />
             <Box
               css={{
-                width: '1px',
+                width: 'var(--hairline-width)',
                 height: '24px',
                 backgroundColor: 'oklch(from var(--blue-500) l c h / 25%)',
                 marginLeft: '12px',

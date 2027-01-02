@@ -37,8 +37,8 @@ const BrowserHeader = styled('div', {
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    boxShadow: `0px 0.5px 0px rgba(0, 0, 0, 0.15),
-    inset 0px -0.5px 0px rgba(0, 0, 0, 0.05)`,
+    boxShadow: `0px var(--hairline-width) 0px rgba(0, 0, 0, 0.15),
+    inset 0px calc(-1 * var(--hairline-width)) 0px rgba(0, 0, 0, 0.05)`,
     borderRadius: 'var(--border-radius-1) var(--border-radius-1) 0px 0px',
   },
 
@@ -117,7 +117,7 @@ const Section = styled('section', {
     alignItems: 'center',
     color: 'var(--text-primary)',
     borderRadius: 'var(--border-radius-2)',
-    border: '1px solid var(--emphasis)',
+    border: 'var(--hairline-width) solid var(--emphasis)',
   },
 
   variants: {

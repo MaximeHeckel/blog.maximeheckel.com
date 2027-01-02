@@ -17,7 +17,8 @@ export const StyledTextArea = styled('textarea', {
     color: 'var(--text-primary)',
 
     borderRadius: 'var(--border-radius-1)',
-    border: '1px solid var(--border-color, var(--input-border))',
+    border:
+      'var(--hairline-width) solid var(--border-color, var(--input-border))',
     background: 'var(--background, var(--input-background))',
     cursor: 'var(--cursor, initial)',
     opacity: 'var(--opacity, 1)',

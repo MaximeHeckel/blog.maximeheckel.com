@@ -126,8 +126,8 @@ const Cell = (props: CellProps) => {
         css={{
           all: 'unset',
           aspectRatio: '1 / 1',
-          borderBottom: '0.5px solid var(--gray-700)',
-          borderLeft: '0.5px solid var(--gray-700)',
+          borderBottom: 'var(--hairline-width) solid var(--gray-700)',
+          borderLeft: 'var(--hairline-width) solid var(--gray-700)',
           textAlign: 'center',
           overflow: 'hidden',
           position: 'relative',
@@ -240,8 +240,8 @@ const DitheringVisualizer = (props: { type: DitheringType }) => {
         </Flex>
         <Grid
           css={{
-            borderTop: '0.5px solid var(--gray-700)',
-            borderRight: '0.5px solid var(--gray-700)',
+            borderTop: 'var(--hairline-width) solid var(--gray-700)',
+            borderRight: 'var(--hairline-width) solid var(--gray-700)',
 
             width: '100%',
           }}

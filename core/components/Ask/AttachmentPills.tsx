@@ -15,7 +15,8 @@ const Pill = styled('div', {
     gap: 'var(--space-2)',
     minWidth: 0,
     boxSizing: 'border-box',
-    border: '1px solid oklch(from var(--text-primary) l c h / 5%)',
+    border:
+      'var(--hairline-width) solid oklch(from var(--text-primary) l c h / 5%)',
     borderRadius: 'var(--border-radius-1)',
     background: 'var(--code-snippet-background)',
     padding: '0 var(--space-2)',

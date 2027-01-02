@@ -32,8 +32,8 @@ const Cell = (props: CellProps) => {
       style={{ backgroundColor: color }}
       css={{
         aspectRatio: '1 / 1',
-        borderBottom: '0.5px solid var(--gray-700)',
-        borderLeft: '0.5px solid var(--gray-700)',
+        borderBottom: 'var(--hairline-width) solid var(--gray-700)',
+        borderLeft: 'var(--hairline-width) solid var(--gray-700)',
 
         overflow: 'hidden',
       }}
@@ -114,8 +114,8 @@ const RaymarchingVisualizer = () => {
       >
         <Grid
           css={{
-            borderTop: '0.5px solid var(--gray-700)',
-            borderRight: '0.5px solid var(--gray-700)',
+            borderTop: 'var(--hairline-width) solid var(--gray-700)',
+            borderRight: 'var(--hairline-width) solid var(--gray-700)',
             overflow: 'hidden',
             width: '100%',
           }}
@@ -141,7 +141,7 @@ const RaymarchingVisualizer = () => {
             background: 'var(--emphasis)',
             width: '100%',
             height: 'fit-content',
-            border: '1px solid var(--border-color)',
+            border: 'var(--hairline-width) solid var(--border-color)',
             borderRadius: 'var(--border-radius-2)',
             padding: 'var(--space-5)',
           }}

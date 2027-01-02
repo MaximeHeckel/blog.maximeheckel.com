@@ -149,12 +149,13 @@ const Sandpack = (props: SandpackProps) => {
                 showTabs
                 showLineNumbers
                 style={{
-                  borderLeft: '1px solid var(--border-color)',
-                  borderTop: '1px solid var(--border-color)',
-                  borderBottom: '1px solid var(--border-color)',
+                  borderLeft: 'var(--hairline-width) solid var(--border-color)',
+                  borderTop: 'var(--hairline-width) solid var(--border-color)',
+                  borderBottom:
+                    'var(--hairline-width) solid var(--border-color)',
                   borderRight: isFullscreen
                     ? 'none'
-                    : '1px solid var(--border-color)',
+                    : 'var(--hairline-width) solid var(--border-color)',
                   borderRadius: isFullscreen ? '0px' : 'var(--border-radius-2)',
                   height: isFullscreen
                     ? '100dvh'
@@ -185,7 +186,7 @@ const Sandpack = (props: SandpackProps) => {
                 height: '100%',
                 zIndex: 4,
                 pointerEvents: 'none',
-                border: '1px solid var(--border-color)',
+                border: 'var(--hairline-width) solid var(--border-color)',
                 borderRadius: isFullscreen ? '0px' : 'var(--border-radius-2)',
               },
             }}
