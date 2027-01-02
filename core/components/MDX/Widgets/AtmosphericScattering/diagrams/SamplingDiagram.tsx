@@ -35,6 +35,8 @@ const cameraLens: Box3 = {
   max: [-2.92, 0.12, 0.14],
 };
 const lens: Point3 = [cameraLens.max[0], 0, 0];
+// The isometric lens rim projects past its center. Trim only the drawn ray.
+const rayStart: Point3 = [lens[0] + 0.2, 0, 0];
 const end: Point3 = [3.8, 0, 0];
 
 const Sliders = styled('div', {
@@ -88,7 +90,7 @@ function SamplingScene({
       <DiagramBox projection={projection} box={cameraLens} hatchId={hatch} />
       <DiagramBox projection={projection} box={viewer} hatchId={hatch} />
       <DiagramArrow
-        from={project(lens)}
+        from={project(rayStart)}
         to={project(end)}
         color="var(--text-secondary)"
       />
