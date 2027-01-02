@@ -192,7 +192,7 @@ const Footer = (props: { lastUpdated?: string }) => {
               background: 'var(--gray-000)',
               border:
                 'var(--hairline-width) solid oklch(from var(--border-color) l c h / 33%)',
-              borderRadius: 'var(--border-radius-2)',
+              smoothRadius: 'var(--border-radius-2)',
               '@media (min-width: 640px)': {
                 padding: 'var(--space-5)',
               },

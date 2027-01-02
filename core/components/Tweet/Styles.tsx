@@ -8,7 +8,7 @@ export const TweetWrapper = styled('div', {
     flexDirection: 'column',
     gap: 'var(--space-4)',
     color: 'var(--text-primary)',
-    borderRadius: 'var(--border-radius-2)',
+    smoothRadius: 'var(--border-radius-2)',
     backgroundColor: 'var(--card-background)',
     padding: '16px',
     width: '100%',
@@ -43,6 +43,10 @@ export const ImageGrid = styled('div', {
     display: 'inline-grid',
     gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
     columnGap: '0.5rem',
+    '& > div': {
+      smoothRadius: 'var(--border-radius-1)',
+      overflow: 'hidden',
+    },
   },
 });
 
@@ -63,5 +67,5 @@ export const ActionIcons = styled('a', {
 });
 
 export const singleImage = css({
-  borderRadius: 'var(--border-radius-2)',
+  smoothRadius: 'var(--border-radius-2)',
 });

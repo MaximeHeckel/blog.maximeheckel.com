@@ -59,7 +59,7 @@ export const Form = styled('form', {
       backgroundColor: 'var(--emphasis)',
       color: 'var(--accent)',
       height: '30px',
-      borderRadius: 'var(--border-radius-0)',
+      smoothRadius: 'var(--border-radius-0)',
       padding: '5px',
     },
   },

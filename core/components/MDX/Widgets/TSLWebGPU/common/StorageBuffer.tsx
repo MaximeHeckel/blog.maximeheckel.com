@@ -101,7 +101,7 @@ export const StorageBuffer = ({ enabled = true }: { enabled?: boolean }) => {
                 css={{
                   flexShrink: 0,
                   border: '2px solid var(--accent)',
-                  borderRadius: 'var(--border-radius-2)',
+                  smoothRadius: 'var(--border-radius-2)',
                   padding: '2px',
                   gap: '4px',
                 }}
@@ -117,7 +117,7 @@ export const StorageBuffer = ({ enabled = true }: { enabled?: boolean }) => {
                         width: '35px',
                         background: 'oklch(from var(--accent) l c h / 0.75)',
                         border: '2px dashed var(--accent)',
-                        borderRadius: 'var(--border-radius-1)',
+                        smoothRadius: 'var(--border-radius-1)',
                         justifyContent: 'center',
                         alignItems: 'center',
                       }}

@@ -15,7 +15,7 @@ export const StyledCheckbox = styled('input', {
     margin: 0,
     cursor: 'pointer',
 
-    borderRadius: 'var(--border-radius-1)',
+    smoothRadius: 'var(--border-radius-1)',
     border:
       'var(--hairline-width) solid var(--border-color, var(--input-border))',
     background: 'var(--background, var(--input-background))',

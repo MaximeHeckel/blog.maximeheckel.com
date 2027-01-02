@@ -91,7 +91,7 @@ export const TextureBuffer = ({ enabled = true }: { enabled?: boolean }) => {
           width: '275px',
           height: '275px',
           border: '2px solid var(--border-color)',
-          borderRadius: 'var(--border-radius-2)',
+          smoothRadius: 'var(--border-radius-2)',
           padding: '2px',
           overflow: 'hidden',
         }}
@@ -107,7 +107,7 @@ export const TextureBuffer = ({ enabled = true }: { enabled?: boolean }) => {
               css={{
                 width: '26px',
                 height: '26px',
-                borderRadius: '6px',
+                smoothRadius: '6px',
               }}
               style={{
                 border: `var(--hairline-width) dashed ${

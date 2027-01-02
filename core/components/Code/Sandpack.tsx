@@ -9,6 +9,7 @@ import {
 } from '@codesandbox/sandpack-react';
 import { AnimatePresence } from 'motion/react';
 import { useEffect, useState } from 'react';
+import { css } from 'styled-system/css';
 
 import Flex from '@core/components/Flex';
 import { useIsMobile } from '@core/hooks/useIsMobile';
@@ -148,6 +149,9 @@ const Sandpack = (props: SandpackProps) => {
                 showRunButton={false}
                 showTabs
                 showLineNumbers
+                className={css({
+                  smoothRadius: isFullscreen ? '0px' : 'var(--border-radius-2)',
+                })}
                 style={{
                   borderLeft: 'var(--hairline-width) solid var(--border-color)',
                   borderTop: 'var(--hairline-width) solid var(--border-color)',
@@ -156,7 +160,6 @@ const Sandpack = (props: SandpackProps) => {
                   borderRight: isFullscreen
                     ? 'none'
                     : 'var(--hairline-width) solid var(--border-color)',
-                  borderRadius: isFullscreen ? '0px' : 'var(--border-radius-2)',
                   height: isFullscreen
                     ? '100dvh'
                     : defaultEditorOptions.editorHeight,
@@ -172,7 +175,7 @@ const Sandpack = (props: SandpackProps) => {
               flex: 1,
               position: 'relative',
               background: 'var(--card-background)',
-              borderRadius: isFullscreen ? '0px' : 'var(--border-radius-2)',
+              smoothRadius: isFullscreen ? '0px' : 'var(--border-radius-2)',
               overflow: 'hidden',
               '@media (max-width: 960px)': {
                 width: '100%',
@@ -187,7 +190,8 @@ const Sandpack = (props: SandpackProps) => {
                 zIndex: 4,
                 pointerEvents: 'none',
                 border: 'var(--hairline-width) solid var(--border-color)',
-                borderRadius: isFullscreen ? '0px' : 'var(--border-radius-2)',
+                borderRadius: 'inherit',
+                cornerShape: 'inherit',
               },
             }}
             style={{

@@ -118,7 +118,7 @@ const DemoSearch = () => {
         </Flex>
         <Box
           css={{
-            borderRadius: 'var(--border-radius-2)',
+            smoothRadius: 'var(--border-radius-2)',
             overflowY: 'auto',
             height: '275px',
             width: '100%',

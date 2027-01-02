@@ -1,12 +1,11 @@
 import { Slider } from '@base-ui/react/slider';
-import { superellipse } from 'lib/superellipse';
 import { styled } from 'styled-system/jsx';
 
 import Box from '@core/components/Box';
 
 export const SliderRoot = styled(Slider.Root<number>, {
   base: {
-    ...superellipse,
+    smoothRadius: 'var(--slider-radius)',
     position: 'relative',
     display: 'flex',
     alignItems: 'center',
@@ -34,11 +33,11 @@ export const SliderRoot = styled(Slider.Root<number>, {
     size: {
       sm: {
         height: '34px',
-        '--corner-radius': 'var(--border-radius-1)',
+        '--slider-radius': 'var(--border-radius-1)',
       },
       md: {
         height: '48px',
-        '--corner-radius': 'var(--border-radius-2)',
+        '--slider-radius': 'var(--border-radius-2)',
       },
     },
   },
@@ -79,7 +78,7 @@ export const Track = styled(Slider.Track, {
 
 export const Indicator = styled(Slider.Indicator, {
   base: {
-    ...superellipse,
+    smoothRadius: 'var(--slider-radius)',
     userSelect: 'none',
     position: 'absolute',
 

@@ -11,7 +11,7 @@ const FootnoteRef = styled(Box, {
     textDecoration: 'none',
     flexShrink: 0,
     background: 'var(--gray-500)',
-    borderRadius: 'var(--border-radius-0)',
+    smoothRadius: 'var(--border-radius-0)',
     fontFamily: 'var(--font-mono)',
     fontVariantNumeric: 'tabular-nums',
     border: 'var(--hairline-width) solid transparent',

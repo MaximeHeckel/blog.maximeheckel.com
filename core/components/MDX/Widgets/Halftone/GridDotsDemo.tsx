@@ -79,7 +79,7 @@ export const GridDotsDemo = () => {
         ref={ref}
         css={{
           width: '100%',
-          borderRadius: 'var(--border-radius-2)',
+          smoothRadius: 'var(--border-radius-2)',
           overflow: 'hidden',
           aspectRatio: '16 / 10',
         }}

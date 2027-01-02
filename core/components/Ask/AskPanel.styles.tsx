@@ -10,6 +10,7 @@ const insetSurfaceBorder = {
     position: 'absolute',
     inset: 'calc(-1 * var(--hairline-width))',
     borderRadius: 'inherit',
+    cornerShape: 'inherit',
     padding: 'var(--hairline-width)',
     background:
       'radial-gradient(ellipse 90% 100% at 50% 0%, oklch(from var(--text-primary) l c h / 12%), oklch(from var(--text-primary) l c h / 2.25%) 65%, transparent 100%), var(--border-color)',
@@ -28,7 +29,7 @@ export const ComposerSurface = styled('div', {
     // Reserve the surface inset even when there is no attached context.
     padding: 'var(--composer-surface-inset)',
     border: 'var(--hairline-width) solid transparent',
-    borderRadius: 'var(--composer-surface-radius)',
+    smoothRadius: 'var(--composer-surface-radius)',
   },
   variants: {
     attached: {
@@ -54,7 +55,7 @@ export const Composer = styled('form', {
     display: 'flex',
     flexDirection: 'column',
     padding: 'var(--space-1) var(--space-2)',
-    borderRadius:
+    smoothRadius:
       'calc(var(--composer-surface-radius) - var(--composer-surface-inset) - var(--hairline-width))',
     background:
       'linear-gradient(oklch(from var(--text-primary) l c h / 3%), transparent), var(--card-background)',
@@ -86,6 +87,7 @@ export const ComposerInput = styled('textarea', {
     resize: 'none',
     border: 'none',
     borderRadius: 'inherit',
+    cornerShape: 'inherit',
     outline: 'none',
     background: 'transparent',
     fontFamily: 'inherit',
@@ -122,7 +124,7 @@ export const Content = styled('div', {
       maxWidth: '85%',
       margin: '0 0 var(--space-5) auto',
       padding: 'var(--space-2) var(--space-3)',
-      borderRadius: 'var(--border-radius-2)',
+      smoothRadius: 'var(--border-radius-2)',
       background: 'oklch(from var(--card-background) calc(l + 0.035) c h)',
       ...insetSurfaceBorder,
       boxShadow: '0 3px 8px -2px oklch(0% 0 0 / 12%)',

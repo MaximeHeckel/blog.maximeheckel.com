@@ -9,7 +9,7 @@ export const Wrapper = styled(Box, {
 
     overflow: 'hidden',
     display: 'flex',
-    borderRadius: 'var(--border-radius-2)',
+    smoothRadius: 'var(--border-radius-2)',
     border: '2px solid var(--border-color)',
     cursor: 'ew-resize',
     touchAction: 'pan-y pinch-zoom',

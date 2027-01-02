@@ -460,7 +460,7 @@ export default function Design(props: { tweets: Record<string, NewTweet> }) {
               css={{
                 backgroundColor: '#080909',
 
-                borderRadius: 'var(--border-radius-2)',
+                smoothRadius: 'var(--border-radius-2)',
               }}
             >
               <Flex direction="column" alignItems="center" gap="2">

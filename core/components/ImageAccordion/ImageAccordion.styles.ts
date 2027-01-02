@@ -4,6 +4,7 @@ import { styled } from 'styled-system/jsx';
 export const Strip = styled('div', {
   base: {
     display: 'flex',
+    smoothRadius: 'var(--accordion-radius)',
     width: '100%',
     minWidth: 0,
     overflow: 'hidden',
@@ -15,6 +16,8 @@ export const Cell = styled('button', {
     appearance: 'none',
     position: 'relative',
     flexBasis: 0,
+    borderRadius: 'inherit',
+    cornerShape: 'inherit',
     minWidth: 0,
     height: '100%',
     overflow: 'hidden',

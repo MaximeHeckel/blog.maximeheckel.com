@@ -19,7 +19,7 @@ export const GalleryContainer = styled('section', {
     position: 'relative',
     width: '100%',
     isolation: 'isolate',
-    borderRadius: 'var(--border-radius-3)',
+    smoothRadius: 'var(--border-radius-3)',
 
     '&:focus-visible': {
       outline: '2px solid var(--accent)',
@@ -44,6 +44,7 @@ export const GallerySurface = styled('div', {
   base: {
     position: 'relative',
     borderRadius: 'inherit',
+    cornerShape: 'inherit',
     // Establish a local backdrop root so glass controls never sample the whole page.
     clipPath: 'inset(0 round var(--border-radius-3))',
   },
@@ -54,6 +55,7 @@ export const Viewport = styled('div', {
     position: 'relative',
     overflow: 'hidden',
     borderRadius: 'inherit',
+    cornerShape: 'inherit',
     background: 'var(--foreground)',
     border: 'var(--hairline-width) solid var(--border-color)',
 

@@ -133,7 +133,7 @@ export const DitheredMotionMaskDemo = () => {
         css={{
           width: '100%',
           aspectRatio: '16 / 10',
-          borderRadius: 'var(--border-radius-2)',
+          smoothRadius: 'var(--border-radius-2)',
           overflow: 'hidden',
         }}
       >

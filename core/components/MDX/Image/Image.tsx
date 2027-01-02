@@ -141,7 +141,6 @@ const Image = (props: ImageProps) => {
                   onLayoutAnimationComplete={handleImageLayoutAnimationComplete}
                   style={{
                     aspectRatio: imageAspectRatio,
-                    borderRadius: 'var(--border-radius-3)',
                   }}
                   transition={{
                     layout: {
@@ -228,7 +227,6 @@ const Image = (props: ImageProps) => {
                         style={{
                           width: expandedFrameWidth,
                           aspectRatio: imageAspectRatio,
-                          borderRadius: 'var(--border-radius-3)',
                           outline: 'none',
                         }}
                         transition={{

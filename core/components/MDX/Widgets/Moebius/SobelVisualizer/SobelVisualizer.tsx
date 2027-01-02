@@ -61,7 +61,7 @@ const Cell = (props: CellProps) => {
               left: '50%',
               transform: 'translateX(-50%) translateY(25%)',
               zIndex: 1,
-              borderRadius: 'var(--border-radius-1)',
+              smoothRadius: 'var(--border-radius-1)',
               padding: '4px 12px',
             }}
             gap="2"
@@ -88,7 +88,7 @@ const Cell = (props: CellProps) => {
               position: 'absolute',
               background: 'oklch(from var(--gray-700) l c h / 55%)',
               border: '2px solid',
-              borderRadius: 'var(--border-radius-0)',
+              smoothRadius: 'var(--border-radius-0)',
             }}
             justifyContent="center"
             style={{

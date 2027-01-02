@@ -1,4 +1,3 @@
-import { superellipse } from 'lib/superellipse';
 import debounce from 'lodash.debounce';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useRouter } from 'next/router';
@@ -118,8 +117,7 @@ const Dock = () => {
           ...glassBorderShine,
           position: 'relative',
           '--thickness': '1.5px',
-          ...superellipse,
-          '--corner-radius': 'var(--border-radius-2)',
+          smoothRadius: 'var(--border-radius-2)',
           // Force own compositing layer to prevent backdrop-filter flickering
           // when GPU-heavy elements (WebGL canvases) are on the page
           transform: 'translateZ(0)',
@@ -229,8 +227,7 @@ const Dock = () => {
                     >
                       <Box
                         css={{
-                          ...superellipse,
-                          '--corner-radius': 'var(--border-radius-1)',
+                          smoothRadius: 'var(--border-radius-1)',
                           width: '100%',
                           height: '100%',
 

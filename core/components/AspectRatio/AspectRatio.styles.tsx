@@ -25,7 +25,7 @@ export const Frame = styled('div', {
     top: '50%',
     transform: 'translate(-50%, -50%)',
     overflow: 'hidden',
-    borderRadius: 'var(--border-radius-2, 8px)',
+    smoothRadius: 'var(--border-radius-2, 8px)',
     background: 'var(--gray-300)',
     boxShadow: '0 2px 4px rgb(0 0 0 / 4%), 0 12px 24px -12px rgb(0 0 0 / 20%)',
     '& > *': {
@@ -43,7 +43,7 @@ export const Controls = styled('div', {
     display: 'inline-flex',
     gap: 'var(--space-1)',
     padding: 'var(--space-1)',
-    borderRadius: 'var(--border-radius-2, 8px)',
+    smoothRadius: 'var(--border-radius-2, 8px)',
     background: 'var(--gray-300)',
     boxShadow: 'inset 0 1px 2px rgb(0 0 0 / 3%)',
   },
@@ -70,7 +70,7 @@ export const Option = styled('label', {
       pointerEvents: 'none',
       position: 'absolute',
       inset: 0,
-      borderRadius: '6px',
+      smoothRadius: '6px',
       transition: 'background 180ms, box-shadow 180ms',
     },
     '& input:checked + .surface': {

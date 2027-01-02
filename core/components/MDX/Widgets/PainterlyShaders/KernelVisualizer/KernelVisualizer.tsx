@@ -61,7 +61,7 @@ const Cell = (props: CellProps) => {
           ? {
               boxShadow: '0 0 15px var(--accent)',
               border: '2px solid var(--accent)',
-              borderRadius: 'var(--border-radius-2)',
+              smoothRadius: 'var(--border-radius-2)',
               zIndex: 2,
             }
           : {
@@ -126,7 +126,7 @@ const Sector = (props: SectorProps) => {
       css={{
         background: 'oklch(from var(--accent) l c h / 0.5)',
         border: '2px solid var(--accent)',
-        borderRadius: 'var(--border-radius-2)',
+        smoothRadius: 'var(--border-radius-2)',
         pointerEvents: 'none',
         position: 'absolute',
         top: 0,

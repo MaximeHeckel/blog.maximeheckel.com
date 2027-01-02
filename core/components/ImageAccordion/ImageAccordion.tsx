@@ -80,7 +80,6 @@ interface AccordionCellProps {
   image: ImageAccordionImage;
   target: number;
   bounce: number;
-  radius: number;
   active: boolean;
   instant: boolean;
   onActivate: () => void;
@@ -90,7 +89,6 @@ const AccordionCell = ({
   image,
   target,
   bounce,
-  radius,
   active,
   instant,
   onActivate,
@@ -103,7 +101,7 @@ const AccordionCell = ({
       aria-label={image.alt}
       aria-expanded={active}
       data-open={active || undefined}
-      style={{ flexGrow: Math.max(0, share), borderRadius: radius }}
+      style={{ flexGrow: Math.max(0, share) }}
       onPointerEnter={onActivate}
       onFocus={onActivate}
       onClick={onActivate}
@@ -151,7 +149,13 @@ const ImageAccordion = ({
     <S.Strip
       role="group"
       aria-label={label}
-      style={{ height, gap: spacing, borderRadius: radius }}
+      style={
+        {
+          height,
+          gap: spacing,
+          '--accordion-radius': `${radius}px`,
+        } as React.CSSProperties
+      }
       onPointerOut={(event: PointerEvent<HTMLDivElement>) => {
         const next = event.relatedTarget as Node | null;
         if (!next || !event.currentTarget.contains(next)) setActive(null);
@@ -174,7 +178,6 @@ const ImageAccordion = ({
                 : ((100 - expandedShare) * weights[index]) / remainingWeight
           }
           bounce={clamp(bounce, 0, 100)}
-          radius={radius}
           instant={reducedMotion === true}
           onActivate={() => setActive(index)}
         />

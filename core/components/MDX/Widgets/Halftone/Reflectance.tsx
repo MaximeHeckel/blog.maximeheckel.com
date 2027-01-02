@@ -32,7 +32,7 @@ const ColorToggle: React.FC<ColorToggleProps> = ({
         opacity: active ? 1 : 0.4,
         backgroundColor: 'transparent',
         border: 'none',
-        borderRadius: 'var(--border-radius-2)',
+        smoothRadius: 'var(--border-radius-2)',
         transition: 'opacity 0.2s ease',
         '&:hover': {
           opacity: active ? 1 : 0.75,
@@ -501,7 +501,7 @@ export const Reflectance: React.FC<ReflectanceProps> = ({
             position: 'relative',
             zIndex: 1,
             padding: 'var(--space-1) var(--space-2)',
-            borderRadius: 'var(--border-radius-3)',
+            smoothRadius: 'var(--border-radius-3)',
             backgroundColor:
               'oklch(from var(--gray-900) l c h / var(--opacity, 0.3))',
             border:
@@ -660,7 +660,7 @@ export const Reflectance: React.FC<ReflectanceProps> = ({
                 css={{
                   width: '150px',
                   position: 'relative',
-                  borderRadius: 'var(--border-radius-2)',
+                  smoothRadius: 'var(--border-radius-2)',
                   transition: 'transform 0.25s ease-in-out',
                   transform: isLeftHalf
                     ? 'translateX(calc(100% + 32px))'

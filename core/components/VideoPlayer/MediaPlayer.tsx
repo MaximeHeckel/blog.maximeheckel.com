@@ -306,7 +306,7 @@ const MediaPlayerRoot = (props: MediaPlayerRootProps) => {
           css={{
             position: 'relative',
             width: '100%',
-            borderRadius: '16px',
+            smoothRadius: 'var(--border-radius-3)',
             display: 'block',
             isolation: 'isolate',
           }}
@@ -316,16 +316,16 @@ const MediaPlayerRoot = (props: MediaPlayerRootProps) => {
             css={{
               position: 'relative',
               zIndex: 1,
+              // Clip video and controls together, leaving the glow outside.
               borderRadius: 'inherit',
-              // Keep control backdrops local while the glow remains free to overflow.
-              clipPath: 'inset(0 round 16px)',
+              cornerShape: 'inherit',
+              overflow: 'hidden',
+              clipPath: 'inset(0)',
             }}
           >
             <Box
               css={{
                 position: 'relative',
-                overflow: 'hidden',
-                borderRadius: '16px',
                 zIndex: 1,
               }}
             >
@@ -389,7 +389,7 @@ const MediaPlayerRoot = (props: MediaPlayerRootProps) => {
                     zIndex: 1,
                     width: '100%',
                     padding: 'var(--space-1)',
-                    borderRadius: '10px',
+                    smoothRadius: '10px',
                   }}
                   justifyContent="space-between"
                 >
@@ -513,8 +513,6 @@ const MediaPlayerVideoOverlay = (props: MediaPlayerVideoOverlayProps) => {
         width: '100%',
         height: '100%',
         padding: 'var(--space-5) var(--space-5)',
-        borderTopLeftRadius: '16px',
-        borderTopRightRadius: '16px',
         overflow: 'hidden',
         backdropFilter: 'blur(0.5px)',
         background:
@@ -660,7 +658,7 @@ const MediaPlayerPlaybackControls = () => {
               isolation: 'isolate',
               width: '100%',
               height: '102px',
-              borderRadius: '6px',
+              smoothRadius: '6px',
               overflow: 'hidden',
             }}
           >
