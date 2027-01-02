@@ -234,7 +234,8 @@ const ArticlesSection = (props: ArticleSectionProps) => {
                     textDecoration: 'none',
                     fontWeight: 500,
                     padding: 'var(--space-4)',
-                    borderBottom: '1px solid var(--border-color)',
+                    borderBottom:
+                      'var(--hairline-width) solid var(--border-color)',
                     outline: 'none',
 
                     '&:hover': {

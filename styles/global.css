@@ -16,6 +16,7 @@
 }
 
 html {
+  --hairline-width: 1px;
   --scrollbar-padding: 4px;
   --scrollbar-size: 14px;
   --scrollbar-thumb: var(--gray-900);
@@ -26,6 +27,12 @@ html {
   scrollbar-width: thin;
   /* Keep the canvas beneath page transitions dark, including under the hero. */
   background: var(--background);
+}
+
+@media screen and (min-resolution: 2dppx) {
+  html {
+    --hairline-width: 0.5px;
+  }
 }
 
 /* Theme surfaces must select the matching light-dark() palette too. */

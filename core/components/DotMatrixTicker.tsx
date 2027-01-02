@@ -266,7 +266,7 @@ export const DotMatrixTicker = ({
         padding: 0,
         overflow: 'hidden',
         borderRadius: 'var(--border-radius-2)',
-        border: '1px solid var(--border-color)',
+        border: 'var(--hairline-width) solid var(--border-color)',
         backgroundColor: '#080c0c',
         backgroundImage:
           'radial-gradient(circle, rgba(180, 210, 200, 0.07) 1px, transparent 1.2px)',

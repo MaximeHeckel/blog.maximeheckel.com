@@ -53,7 +53,8 @@ export const SandpackWrapper = styled(Box, {
     '& .sp-tabs': {
       background: 'var(--background) !important',
       border: 'none !important',
-      borderBottom: '1px solid var(--border-color) !important',
+      borderBottom:
+        'var(--hairline-width) solid var(--border-color) !important',
       position: 'relative',
     },
 
@@ -70,9 +71,9 @@ export const SandpackWrapper = styled(Box, {
       '--tab-border-color': 'transparent',
       borderTopLeftRadius: 'var(--border-radius-1)',
       borderTopRightRadius: 'var(--border-radius-1)',
-      borderTop: '1px solid var(--tab-border-color)',
-      borderLeft: '1px solid var(--tab-border-color)',
-      borderRight: '1px solid var(--tab-border-color)',
+      borderTop: 'var(--hairline-width) solid var(--tab-border-color)',
+      borderLeft: 'var(--hairline-width) solid var(--tab-border-color)',
+      borderRight: 'var(--hairline-width) solid var(--tab-border-color)',
       marginTop: '4px !important',
       marginBottom: '0px !important',
 

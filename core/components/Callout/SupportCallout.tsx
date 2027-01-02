@@ -13,7 +13,7 @@ const StyledCallout = styled('aside', {
     padding: '16px 16px',
     borderRadius: 'var(--border-radius-2)',
     color: 'var(--text-primary)',
-    border: '1px solid var(--emphasis)',
+    border: 'var(--hairline-width) solid var(--emphasis)',
     background: 'var(--callout-background, var(--foreground))',
     overflow: 'hidden',
     width: '100%',

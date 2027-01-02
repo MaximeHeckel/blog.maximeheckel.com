@@ -384,7 +384,8 @@ export const ShaderPlayground = (props: ShaderPlaygroundProps) => {
                 position: 'relative',
                 width: '100%',
                 overflow: 'hidden',
-                border: '1px solid oklch(from var(--border-color) l c h / 40%)',
+                border:
+                  'var(--hairline-width) solid oklch(from var(--border-color) l c h / 40%)',
               }}
               style={{ aspectRatio }}
             >

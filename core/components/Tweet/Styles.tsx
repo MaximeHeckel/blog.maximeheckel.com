@@ -13,7 +13,7 @@ export const TweetWrapper = styled('div', {
     padding: '16px',
     width: '100%',
 
-    border: 'solid 1px var(--border-color)',
+    border: 'var(--hairline-width) solid var(--border-color)',
     boxShadow: Shadows[1],
   },
 });

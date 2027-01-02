@@ -13,7 +13,7 @@ export const CardWrapper = styled(Box, {
     borderRadius: 'var(--border-radius-2)',
     boxShadow: 'var(--card-shadow)',
     overflow: 'hidden',
-    '--border': '1px solid var(--border-color)',
+    '--border': 'var(--hairline-width) solid var(--border-color)',
     border: 'var(--border)',
   },
 
