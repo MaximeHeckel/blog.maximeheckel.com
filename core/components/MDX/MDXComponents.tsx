@@ -347,6 +347,42 @@ const TransmittanceLUT = dynamic(() =>
   )
 );
 
+const FrameDifferenceDiagram = dynamic(() =>
+  import('./Widgets/ShadingMotion/diagrams/MaskDiagrams').then(
+    (mod) => mod.FrameDifferenceDiagram
+  )
+);
+
+const TemporalDecayDiagram = dynamic(() =>
+  import('./Widgets/ShadingMotion/diagrams/MaskDiagrams').then(
+    (mod) => mod.TemporalDecayDiagram
+  )
+);
+
+const BlobBufferDiagram = dynamic(() =>
+  import('./Widgets/ShadingMotion/diagrams/BlobBufferDiagram').then(
+    (mod) => mod.BlobBufferDiagram
+  )
+);
+
+const OpticalFlowDiagram = dynamic(() =>
+  import('./Widgets/ShadingMotion/diagrams/OpticalFlowDiagram').then(
+    (mod) => mod.OpticalFlowDiagram
+  )
+);
+
+const WagonWheelDiagram = dynamic(() =>
+  import('./Widgets/ShadingMotion/diagrams/OrbitDiagrams').then(
+    (mod) => mod.WagonWheelDiagram
+  )
+);
+
+const ObjectSmearDiagram = dynamic(() =>
+  import('./Widgets/ShadingMotion/diagrams/OrbitDiagrams').then(
+    (mod) => mod.ObjectSmearDiagram
+  )
+);
+
 const MotionMask = dynamic(() =>
   import('./Widgets/ShadingMotion/MotionMask').then((mod) => mod.MotionMask)
 );
@@ -526,6 +562,12 @@ const customComponents = {
   Density,
   LightDensity,
   TransmittanceLUT,
+  FrameDifferenceDiagram,
+  TemporalDecayDiagram,
+  BlobBufferDiagram,
+  OpticalFlowDiagram,
+  WagonWheelDiagram,
+  ObjectSmearDiagram,
   MotionMask,
   DitheredMotionMaskDemo,
   BlobTracking,

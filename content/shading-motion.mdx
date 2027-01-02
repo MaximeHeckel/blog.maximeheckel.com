@@ -59,14 +59,7 @@ This is done on purpose as while preparing this article I noticed that Safari do
 
 To produce the luminance map on which our entire pipeline will rest, we’ll first start with the simplest possible approach: **comparing the current frame with the previous one**. We need at least two points in time, or in this case, two frames, to tell us about what is moving in the scene. By converting both frames to grayscale, subtracting one from the other, and taking the absolute value, we can obtain a grayscale image representing the magnitude of the change for each pixel.
 
-<Fullbleed>
-<Image
-  src="blog/motion-mask.png"
-  alt="Diagram showcasing the process behind frame differencing"
-  width={663}
-  height={355}
-/>
-</Fullbleed>
+<FrameDifferenceDiagram />
 
 * First, we need access to the current scene and the luma stored during the previous frame.
 ```glsl
@@ -125,14 +118,7 @@ Doing so would result in our motion appearing more continuous over time while al
 4. Store both the raw motion and its accumulated trail for subsequent passes.
 5. Swap the trail textures so that the previous trail becomes the result on the next frame.
 
-<Fullbleed>
-<Image
-  src="blog/motion-mask-decau.png"
-  alt="Diagram showcasing the process behind frame differencing with decay"
-  width={663}
-  height={355}
-/>
-</Fullbleed>
+<TemporalDecayDiagram />
 
 ```glsl {1} title=Introducing a decay to generate a trail from the motion
 let decayedTrail = max(previousState.g * trailDecay - 0.025, 0.0);
@@ -440,12 +426,7 @@ let size = clamp(
 blobStateBuffer[index] = vec4f(center, size, confidence);
 ```
 
-<Image
-  src="blog/blob-buffer.png"
-  alt="Diagram showcasing the buffer array containing our blob slot data. Blobs with a confidence below 0.3 in this example are considered discarded."
-  width={663}
-  height={227}
-/>
+<BlobBufferDiagram />
 
 The resulting storage buffer is tiny. Each of the 12 blob slots stores four 32-bit floats for a total of just `12 * 4 floats * 4 bytes (32 bits / 8 bits = 4 bytes) = 192 bytes`.
 
@@ -656,14 +637,7 @@ Our motion mask as of now represents motion intensity in a grayscale texture as 
 * Blue below `0.5` → movement downward
 * Alpha → persistence of the motion trail
 
-<Fullbleed>
-<Image
-  src="blog/optical-flow.png"
-  alt="Diagram showcasing the process behind motion flow extraction"
-  width={663}
-  height={356}
-/>
-</Fullbleed>
+<OpticalFlowDiagram />
 
 The code snippet below shows the updated logic of our first compute shader and the updated resulting texture we write to:
 
@@ -952,14 +926,7 @@ Our velocity-based motion blur effect works like a charm! However, past a certai
 
 This is called the **wagon-wheel effect**, and it’s simply due to our continuous motion being sampled at discrete intervals, which at a high speed may cause motion to appear discontinuous or going the wrong way.
 
-<Fullbleed>
-<Image
-  src="blog/wagon-wheel.png"
-  alt="Diagram showcasing three sampled frames of a sphere rotating along a circular path, creating the illusion that it moves in the opposite direction"
-  width={663}
-  height={257}
-/>
-</Fullbleed>
+<WagonWheelDiagram />
 
 I was intrigued by this side-effect, especially after reading Pierre Cusa’s article titled [Motion All the Way Down](https://www.osar.fr/notes/motionblur/), where, among many other things, he introduces a hack to solve for it that I thought would fit well in our example here: rendering copies of our moving objects where we expect them to be.
 
@@ -995,14 +962,7 @@ for (let index = 0; index < activeSmearSamples; index += 1) {
 
 As a result, we get more of the object’s movement between frames, which leaves a smooth trail along its path.
 
-<Fullbleed>
-<Image
-  src="blog/object-smear.png"
-  alt="Diagram showcasing a sphere smeared along its circular path between frames to reveal its true direction of motion"
-  width={663}
-  height={257}
-/>
-</Fullbleed>
+<ObjectSmearDiagram />
 
 The next and final demo features this hack at work. I also included a weight to the opacity of the different copies so that samples close to the center, a.k.a. the real mesh, appear stronger. The effect is very satisfying and features some kind of *recoil* due to the trail expanding and contracting as the speed of the object gets changed. Take some time to play with it to get a good feel for it.
 
