@@ -44,6 +44,32 @@ describe('Header Tests', () => {
     cy.get(toc).should('not.exist');
   });
 
+  it('keeps a single list inside the mobile contents panel as it collapses', () => {
+    cy.viewport(393, 852);
+    cy.visit('/posts/lighting-that-feels-just-right/');
+    cy.wait(1000);
+    cy.scrollTo(0, 1200);
+
+    const toc = 'header [aria-expanded]';
+    const firstLink = 'header a[href="#lighting-intuition"]';
+    cy.get('[data-testid="toc-title"]').should('be.visible');
+    cy.get(toc).click();
+    cy.get(firstLink).should('have.length', 1).and('be.visible');
+
+    cy.get(toc).click(80, 18);
+    cy.get('header [aria-expanded="false"]').then(($panel) => {
+      const links = $panel.closest('header').find(firstLink);
+      for (const link of links) {
+        expect($panel[0].contains(link)).to.equal(true);
+        expect(link.closest('[inert]')).not.to.equal(null);
+      }
+    });
+
+    cy.get(firstLink).should('not.exist');
+    cy.get(toc).click();
+    cy.get(firstLink).should('have.length', 1).and('be.visible');
+  });
+
   it('Clicking on Index redirects to the landing page', () => {
     cy.visit('/posts/how-to-build-first-eslint-rule/');
     cy.get('[data-testid="index-link"]').click();

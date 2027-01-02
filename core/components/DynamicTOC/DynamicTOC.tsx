@@ -2,13 +2,13 @@ import {
   AnimatePresence,
   addScaleCorrector,
   motion,
+  useIsPresent,
   useReducedMotion,
   useScroll,
   useSpring,
 } from 'motion/react';
 import React, { useEffect, useMemo, useRef } from 'react';
 
-import Box from '@core/components/Box';
 import Flex from '@core/components/Flex';
 import Icon from '@core/components/Icon';
 import Text from '@core/components/Typography';
@@ -30,11 +30,9 @@ addScaleCorrector({
   },
 });
 
-const ToC = (props: {
-  ids: Array<{ id: string; title: string }>;
-  expanded?: boolean;
-}) => {
+const ToC = (props: { ids: Array<{ id: string; title: string }> }) => {
   const { ids } = props;
+  const isPresent = useIsPresent();
   const shouldReduceMotion = useReducedMotion();
   const isMobile = useIsMobile();
   const pressActivation = usePressActivation<HTMLAnchorElement>();
@@ -68,6 +66,7 @@ const ToC = (props: {
 
   return (
     <Flex
+      inert={!isPresent}
       css={{ margin: '12px 0 0 0', padding: 0 }}
       direction="column"
       alignItems="start"
@@ -211,72 +210,83 @@ const DynamicTOC = ({
     };
   }, [expanded, onExpandedChange]);
 
-  const content = useMemo(() => {
-    switch (expanded) {
-      case true:
-        return <ToC ids={ids} />;
-      case false:
-        return null;
-    }
-  }, [expanded, ids]);
-
   return (
-    <Box
+    <Flex
+      as={motion.div}
+      layout
+      onLayoutAnimationComplete={expanded ? undefined : onCollapseComplete}
+      ref={ref}
+      alignItems="start"
+      justifyContent="start"
+      direction="column"
+      tabIndex={0}
+      role="button"
+      inert={returningToDock}
+      aria-expanded={expanded}
       css={{
+        '&::before': {
+          ...glassBorderShine['&::before'],
+          height: 'calc(100% * var(--toc-scale-y, 1))',
+          transformOrigin: 'top',
+          transform: 'scaleY(calc(1 / var(--toc-scale-y, 1)))',
+        },
+        '--glass-border-base': 'oklch(from var(--gray-1100) l c h / 8%)',
+        overflow: 'hidden',
         position: 'relative',
+        background: 'oklch(from var(--gray-900) l c h / var(--opacity, 0.3))',
+        border: 'none',
+        backdropFilter:
+          'blur(var(--blur, 12px)) saturate(var(--saturate, 1.15))',
+        minWidth: '150px',
+        maxWidth: '300px',
+        gap: 0,
+        userSelect: 'none',
+        '&:focus-visible': {
+          outline: '2px solid var(--gray-1200)',
+        },
+        '@media (min-width: 640px)': {
+          maxWidth: '400px',
+        },
+      }}
+      onClick={() => {
+        onExpandedChange(!expanded);
+      }}
+      onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
+        if (event.key === 'Enter') {
+          onExpandedChange(!expanded);
+        }
+      }}
+      whileTap={{
+        scale: expanded ? 1 : 0.9,
+      }}
+      whileHover={{
+        scale: expanded || returningToDock ? 1 : 1.1,
+      }}
+      transition={
+        shouldReduceMotion
+          ? {
+              duration: 0,
+            }
+          : {
+              type: 'spring',
+              bounce: 0.15,
+              duration: 0.5,
+            }
+      }
+      style={{
+        ...borderStyle,
+        originY: 0,
+        borderRadius: expanded ? 16 : 12,
+        // Preserve the original inset now that the border is an overlay.
+        padding: expanded
+          ? 'calc(var(--space-4) + 1.5px)'
+          : 'calc(6px + 1.5px) calc(var(--space-3) + 1.5px)',
+        cursor: expanded ? 'default' : 'pointer',
+        width: expanded ? '400px' : 'fit-content',
       }}
     >
-      <Flex
-        as={motion.div}
-        layout
-        onLayoutAnimationComplete={expanded ? undefined : onCollapseComplete}
-        ref={ref}
-        alignItems="start"
-        justifyContent="start"
-        direction="column"
-        tabIndex={0}
-        role="button"
-        inert={returningToDock}
-        aria-expanded={expanded}
-        css={{
-          '&::before': {
-            ...glassBorderShine['&::before'],
-            height: 'calc(100% * var(--toc-scale-y, 1))',
-            transformOrigin: 'top',
-            transform: 'scaleY(calc(1 / var(--toc-scale-y, 1)))',
-          },
-          '--glass-border-base': 'oklch(from var(--gray-1100) l c h / 8%)',
-          overflow: 'hidden',
-          position: 'relative',
-          background: 'oklch(from var(--gray-900) l c h / var(--opacity, 0.3))',
-          border: 'none',
-          backdropFilter:
-            'blur(var(--blur, 12px)) saturate(var(--saturate, 1.15))',
-          minWidth: '150px',
-          maxWidth: '300px',
-          gap: 0,
-          userSelect: 'none',
-          '&:focus-visible': {
-            outline: '2px solid var(--gray-1200)',
-          },
-          '@media (min-width: 640px)': {
-            maxWidth: '400px',
-          },
-        }}
-        onClick={() => {
-          onExpandedChange(!expanded);
-        }}
-        onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
-          if (event.key === 'Enter') {
-            onExpandedChange(!expanded);
-          }
-        }}
-        whileTap={{
-          scale: expanded ? 1 : 0.9,
-        }}
-        whileHover={{
-          scale: expanded || returningToDock ? 1 : 1.1,
-        }}
+      <motion.div
+        layout="position"
         transition={
           shouldReduceMotion
             ? {
@@ -284,77 +294,31 @@ const DynamicTOC = ({
               }
             : {
                 type: 'spring',
-                bounce: 0.15,
-                duration: 0.5,
+                bounce: expanded ? 0.35 : 0.25,
               }
         }
         style={{
-          ...borderStyle,
-          originY: 0,
-          borderRadius: expanded ? 16 : 12,
-          // Preserve the original inset now that the border is an overlay.
-          padding: expanded
-            ? 'calc(var(--space-4) + 1.5px)'
-            : 'calc(6px + 1.5px) calc(var(--space-3) + 1.5px)',
-          cursor: expanded ? 'default' : 'pointer',
-          width: expanded ? '400px' : 'fit-content',
+          display: 'flex',
+          alignItems: 'start',
+          width: '100%',
+          gap: 8,
         }}
       >
-        <motion.div
-          layout="position"
-          transition={
-            shouldReduceMotion
-              ? {
-                  duration: 0,
-                }
-              : {
-                  type: 'spring',
-                  bounce: expanded ? 0.35 : 0.25,
-                }
-          }
-          style={{
-            display: 'flex',
-            alignItems: 'start',
-            width: '100%',
-            gap: 8,
-          }}
+        <MiniProgressCircular progress={scaleY} />
+        <Text
+          family="display"
+          size="2"
+          weight="4"
+          variant="primary"
+          truncate={!expanded}
+          data-testid="toc-title"
         >
-          <MiniProgressCircular progress={scaleY} />
-          <Text
-            family="display"
-            size="2"
-            weight="4"
-            variant="primary"
-            truncate={!expanded}
-            data-testid="toc-title"
-          >
-            {title}
-          </Text>
-          <motion.div
-            animate={{
-              rotate: expanded ? 180 : 0,
-            }}
-            transition={
-              shouldReduceMotion
-                ? {
-                    duration: 0,
-                  }
-                : {
-                    type: 'spring',
-                    bounce: expanded ? 0.3 : 0.25,
-                  }
-            }
-            style={{
-              cursor: 'pointer',
-              display: 'flex',
-              color: 'var(--blue-500)',
-            }}
-          >
-            <Icon.Chevron />
-          </motion.div>
-        </motion.div>
+          {title}
+        </Text>
         <motion.div
-          layout="size"
+          animate={{
+            rotate: expanded ? 180 : 0,
+          }}
           transition={
             shouldReduceMotion
               ? {
@@ -365,67 +329,55 @@ const DynamicTOC = ({
                   bounce: expanded ? 0.3 : 0.25,
                 }
           }
-          initial={{
-            scale: shouldReduceMotion ? 1 : 0.7,
-            opacity: 0,
-            filter: 'blur(5px)',
-          }}
-          animate={{
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)',
-            transition: {
-              delay: 0.1,
-            },
-          }}
           style={{
-            width: '100%',
+            cursor: 'pointer',
+            display: 'flex',
+            color: 'var(--blue-500)',
           }}
-          key={expanded ? 'list' : 'title'}
         >
-          {content}
+          <Icon.Chevron />
         </motion.div>
-      </Flex>
-      <Box
-        aria-hidden
-        css={{
-          position: 'absolute',
-          pointerEvents: 'none',
-          display: 'flex',
-          alignItems: 'start',
-          justifyContent: 'start',
-          top: 0,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          marginTop: '32px',
-          width: '400px',
-          height: '200px',
-          padding: '10px 18px',
-        }}
-      >
-        {/* To remember: make this visible and make sure it aligns with the actual visible content if you need to modify it */}
-        <AnimatePresence mode="popLayout">
+      </motion.div>
+      <AnimatePresence mode="popLayout">
+        {expanded ? (
           <motion.div
-            initial={{ opacity: 0 }}
-            exit="exit"
-            variants={{
-              exit: {
-                scale: shouldReduceMotion ? 1 : 0.85,
-                opacity: [1, 0],
-                filter: 'blur(5px)',
-              },
+            key="sections"
+            layout="position"
+            initial={
+              shouldReduceMotion
+                ? false
+                : {
+                    scale: 0.7,
+                    opacity: 0,
+                    filter: 'blur(5px)',
+                  }
+            }
+            animate={{
+              scale: 1,
+              opacity: 1,
+              filter: 'blur(0px)',
+              transition: shouldReduceMotion ? { duration: 0 } : { delay: 0.1 },
             }}
-            transition={{
-              type: 'spring',
-              bounce: 0.4,
+            exit={{
+              scale: shouldReduceMotion ? 1 : 0.85,
+              opacity: 0,
+              filter: 'blur(5px)',
             }}
-            key={expanded ? 'list' : 'title'}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : {
+                    type: 'spring',
+                    bounce: 0.4,
+                  }
+            }
+            style={{ width: '100%' }}
           >
-            {content}
+            <ToC ids={ids} />
           </motion.div>
-        </AnimatePresence>
-      </Box>
-    </Box>
+        ) : null}
+      </AnimatePresence>
+    </Flex>
   );
 };
 
