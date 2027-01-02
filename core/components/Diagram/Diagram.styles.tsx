@@ -1,3 +1,4 @@
+import { superellipse } from 'lib/superellipse';
 import { styled } from 'styled-system/jsx';
 
 import { CardWrapper } from '@core/components/Card/Card.styles';
@@ -6,7 +7,8 @@ export const DiagramCard = styled(CardWrapper, {
   base: {
     width: '100%',
     minWidth: 0,
-    borderRadius: '24px',
+    ...superellipse,
+    '--corner-radius': '24px',
     '--card-bg': 'oklch(from var(--card-background) 0.17 c h / 100%)',
     '--border': '1px solid oklch(from var(--border-color) l c h / 40%)',
     '--diagram-edge':
