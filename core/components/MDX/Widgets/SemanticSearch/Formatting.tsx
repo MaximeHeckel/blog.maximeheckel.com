@@ -150,7 +150,7 @@ const Formatting = () => {
         <Box
           ref={rawResponseRef}
           css={{
-            borderRadius: 'var(--border-radius-2)',
+            smoothRadius: 'var(--border-radius-2)',
             overflowY: 'auto',
             height: '275px',
             width: '100%',
@@ -163,7 +163,7 @@ const Formatting = () => {
         <Box
           ref={formattedResponseRef}
           css={{
-            borderRadius: 'var(--border-radius-2)',
+            smoothRadius: 'var(--border-radius-2)',
             height: '275px',
             width: '100%',
             padding: 'var(--space-3)',

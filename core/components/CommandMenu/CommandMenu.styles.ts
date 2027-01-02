@@ -149,7 +149,7 @@ export const Item = styled(Command.Item, {
     alignItems: 'center',
     gap: '12px',
     padding: '0 12px',
-    borderRadius: 'var(--border-radius-1)',
+    smoothRadius: 'var(--border-radius-1)',
     fontSize: 'var(--font-size-1)',
     fontWeight: 500,
     color: 'var(--text-secondary)',

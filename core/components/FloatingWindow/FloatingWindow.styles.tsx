@@ -1,9 +1,9 @@
 import { motion } from 'motion/react';
 import { styled } from 'styled-system/jsx';
 
-import { CardWrapper } from '@core/components/Card/Card.styles';
+import { CardSurface } from '@core/components/Card/Card.styles';
 
-export const Window = styled(CardWrapper, {
+export const Window = styled(CardSurface, {
   base: {
     '--window-radius': 'var(--space-5)',
     '--window-footer-inset': 'var(--space-3)',

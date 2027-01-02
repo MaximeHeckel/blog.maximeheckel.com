@@ -16,7 +16,7 @@ export const StyledInput = styled('input', {
     lineHeight: '26px',
     color: 'var(--text-primary)',
 
-    borderRadius: 'var(--border-radius-1)',
+    smoothRadius: 'var(--border-radius-1)',
     border:
       'var(--hairline-width) solid var(--border-color, var(--input-border))',
     background: 'var(--background, var(--input-background))',

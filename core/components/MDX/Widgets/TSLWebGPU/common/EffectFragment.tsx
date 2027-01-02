@@ -67,7 +67,7 @@ export const EffectFragment = ({ enabled = true }: { enabled?: boolean }) => {
           aspectRatio: '16 / 9',
           overflow: 'hidden',
           position: 'relative',
-          borderRadius: 'var(--border-radius-2)',
+          smoothRadius: 'var(--border-radius-2)',
           border: '2px solid var(--border-color)',
         }}
       >

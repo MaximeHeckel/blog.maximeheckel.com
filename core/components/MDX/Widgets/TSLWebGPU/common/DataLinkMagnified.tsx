@@ -117,10 +117,11 @@ export const DataLinkMagnified = (props: {
             const centerY = 40;
 
             return (
-              <div
+              <Box
                 key={`${item}-${index}`}
                 data-rotate
                 data-base-angle={baseAngleDegrees}
+                css={{ smoothRadius: 'var(--border-radius-1)' }}
                 style={{
                   position: 'absolute',
                   left: `${centerX}px`,
@@ -128,7 +129,6 @@ export const DataLinkMagnified = (props: {
                   width: '30px',
                   height: '30px',
                   background: 'var(--accent)',
-                  borderRadius: 'var(--border-radius-1)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -143,7 +143,7 @@ export const DataLinkMagnified = (props: {
                 >
                   {item}
                 </Text>
-              </div>
+              </Box>
             );
           }
         )}

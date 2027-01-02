@@ -5,12 +5,11 @@ import { styled } from 'styled-system/jsx';
 import Box from '../Box';
 import { glassMaterialPrimitives } from '../GlassMaterial';
 
-export const CardWrapper = styled(Box, {
+export const CardSurface = styled(Box, {
   base: {
     position: 'relative',
     background: 'var(--card-bg, var(--card-background))',
     backdropFilter: 'var(--card-blur, none)',
-    borderRadius: 'var(--border-radius-2)',
     boxShadow: 'var(--card-shadow)',
     overflow: 'hidden',
     '--border': 'var(--hairline-width) solid var(--border-color)',
@@ -50,13 +49,17 @@ export const CardWrapper = styled(Box, {
   },
 });
 
+export const CardWrapper = styled(CardSurface, {
+  base: {
+    smoothRadius: 'var(--border-radius-2)',
+  },
+});
+
 export const CardHeader = styled('div', {
   base: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderTopLeftRadius: 'var(--border-radius-1)',
-    borderTopRightRadius: 'var(--border-radius-1)',
     padding: '12px 12px',
     color: 'var(--text-tertiary)',
     fontWeight: 500,

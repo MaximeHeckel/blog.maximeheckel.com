@@ -11,7 +11,7 @@ export const SelectTrigger = styled(BaseSelect.Trigger, {
     backgroundColor: 'oklch(from var(--gray-900) l c h / var(--opacity, 0.3))',
     border:
       'var(--thickness, var(--hairline-width)) solid oklch(from var(--gray-1100) l c h / 5%)',
-    borderRadius: 'var(--border-radius-2)',
+    smoothRadius: 'var(--border-radius-2)',
     height: '34px',
     cursor: 'pointer',
     color: 'var(--text-primary)',
@@ -64,7 +64,7 @@ export const SelectIcon = styled(BaseSelect.Icon, {
 
 export const SelectPopup = styled(BaseSelect.Popup, {
   base: {
-    borderRadius: 'var(--border-radius-2)',
+    smoothRadius: 'var(--border-radius-2)',
     backgroundColor: 'oklch(from var(--gray-900) l c h / var(--opacity, 0.3))',
     backdropFilter: 'blur(var(--blur, 12px)) saturate(var(--saturate, 1.15))',
     border:
@@ -129,7 +129,7 @@ export const SelectItem = styled(BaseSelect.Item, {
         position: 'absolute',
         insetBlock: 0,
         insetInline: '4px',
-        borderRadius: 'var(--border-radius-1)',
+        smoothRadius: 'var(--border-radius-1)',
         backgroundColor:
           'oklch(from var(--gray-900) l c h / var(--opacity, 0.3))',
       },

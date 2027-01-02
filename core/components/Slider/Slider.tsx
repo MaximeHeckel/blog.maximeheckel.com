@@ -368,7 +368,6 @@ const Slider = (props: SliderProps) => {
               <motion.div
                 ref={rangeElementRef}
                 style={{
-                  borderRadius: size === 'sm' ? '8px' : '12px',
                   scaleX: shouldReduceMotion ? rangeScaleX : springRangeScaleX,
                   width: shouldReduceMotion
                     ? rangeRightPercent

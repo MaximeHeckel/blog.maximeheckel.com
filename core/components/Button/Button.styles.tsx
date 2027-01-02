@@ -23,7 +23,6 @@ export const StyledButton = styled('button', {
     width: 'max-content',
     padding: '0px 12px',
     transition: 'background 0.2s, transform 0.2s, color 0.2s, box-shadow 0.3s',
-    borderRadius: 'var(--border-radius-1)',
 
     /* Computed properties */
     background: 'var(--button-background, white)',
@@ -116,8 +115,14 @@ export const StyledButton = styled('button', {
       true: {
         borderRadius: '9999px',
       },
-      false: {},
+      false: {
+        smoothRadius: 'var(--border-radius-1)',
+      },
     },
+  },
+
+  defaultVariants: {
+    rounded: false,
   },
 
   compoundVariants: [
@@ -151,7 +156,6 @@ export const StyledIconButton = styled('button', {
     color: 'var(--color, var(--text-tertiary))',
     transform: 'scale(var(--button-content-scale, 1)) translateZ(0)',
     '--shadow-hover-primary': '0 2px 40px -4px var(--input-focus)',
-    borderRadius: 'var(--corner, var(--border-radius-1))',
     boxShadow: 'var(--shadow, none)',
     border:
       'var(--border-thickness, var(--hairline-width)) solid var(--border-color, oklch(from var(--border-color) l c h / 60%))',
@@ -245,7 +249,9 @@ export const StyledIconButton = styled('button', {
           borderRadius: '9999px',
         },
       },
-      false: {},
+      false: {
+        smoothRadius: 'var(--corner, var(--border-radius-1))',
+      },
     },
 
     size: {
@@ -273,6 +279,7 @@ export const StyledIconButton = styled('button', {
   },
 
   defaultVariants: {
+    rounded: false,
     size: 'large',
     variant: 'secondary',
   },

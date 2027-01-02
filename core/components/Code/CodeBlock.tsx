@@ -151,17 +151,13 @@ const CodeBlock = (props: CodeBlockProps) => {
         minWidth: 0,
         background: 'unset',
         width: '100%',
-        borderRadius: 'var(--code-block-radius, var(--border-radius-2))',
+        smoothRadius: 'var(--code-block-radius, var(--border-radius-2))',
       }}
     >
       {title ? (
         <Card.Header
           css={{
             borderBottom: 'none',
-            borderTopLeftRadius:
-              'var(--code-block-radius, var(--border-radius-1))',
-            borderTopRightRadius:
-              'var(--code-block-radius, var(--border-radius-1))',
             backgroundColor: 'var(--code-snippet-background)',
             padding: 'var(--space-2) var(--space-3)',
           }}
@@ -206,7 +202,7 @@ const FloatingActions = styled(motion.div, {
     translate: '0 -50%',
     right: 'var(--space-2)',
     zIndex: 3,
-    borderRadius: 'var(--border-radius-2)',
+    smoothRadius: 'var(--border-radius-2)',
     background: 'var(--code-snippet-background)',
     boxShadow: '0 2px 8px oklch(0% 0 0 / 12%)',
     // Touch devices have no hover affordance; keep the actions available.
@@ -227,8 +223,6 @@ const Pre = styled('pre', {
     marginBottom: '0',
     textAlign: 'left',
     padding: 'var(--space-2) 0px',
-    borderBottomLeftRadius: 'var(--code-block-radius, var(--border-radius-2))',
-    borderBottomRightRadius: 'var(--code-block-radius, var(--border-radius-2))',
     backgroundColor: 'var(--code-snippet-background)',
     color: 'var(--token-text)',
     fontFamily: 'var(--font-mono-code)',

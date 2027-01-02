@@ -253,7 +253,7 @@ const GridOverlay = ({ gridSize }: GridOverlayProps) => {
                 css={{
                   position: 'relative',
                   padding: 'var(--space-0) var(--space-1)',
-                  borderRadius: 'var(--border-radius-1)',
+                  smoothRadius: 'var(--border-radius-1)',
                 }}
               >
                 <GlassMaterial />

@@ -87,7 +87,7 @@ const Slider = ({ progress, pull, clipId, width, height }: SliderProps) => {
             height: '32px',
             background: 'transparent',
             zIndex: 2,
-            borderRadius: 'var(--border-radius-2)',
+            smoothRadius: 'var(--border-radius-2)',
             position: 'relative',
             isolation: 'isolate',
           }}

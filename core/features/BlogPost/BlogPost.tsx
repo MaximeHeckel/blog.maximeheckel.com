@@ -48,7 +48,7 @@ const HeaderFade = ({ children }: React.PropsWithChildren) => {
   return (
     <Box
       as={motion.div}
-      css={{ pointerEvents: 'auto', borderRadius: 'var(--border-radius-2)' }}
+      css={{ pointerEvents: 'auto', smoothRadius: 'var(--border-radius-2)' }}
       inert={!isPresent}
       initial={blurred}
       animate={{

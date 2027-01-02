@@ -112,13 +112,7 @@ const Tweet = (props: Props) => {
         <ImageGrid>
           {mediaDetails.map((m) => {
             return (
-              <div
-                key={m.media_url_https}
-                style={{
-                  borderRadius: 'var(--border-radius-1)',
-                  overflow: 'hidden',
-                }}
-              >
+              <div key={m.media_url_https}>
                 <Image
                   alt={text}
                   style={{ maxWidth: '100%', height: 'auto' }}

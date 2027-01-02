@@ -327,7 +327,7 @@ const CommandMenu = (props: CommandMenuProps) => {
             <Box
               css={{
                 position: 'relative',
-                borderRadius: 'var(--border-radius-2)',
+                smoothRadius: 'var(--border-radius-2)',
               }}
             >
               <CustomGlassMaterial />

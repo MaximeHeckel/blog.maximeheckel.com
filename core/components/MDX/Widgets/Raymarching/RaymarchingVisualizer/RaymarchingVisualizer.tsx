@@ -142,7 +142,7 @@ const RaymarchingVisualizer = () => {
             width: '100%',
             height: 'fit-content',
             border: 'var(--hairline-width) solid var(--border-color)',
-            borderRadius: 'var(--border-radius-2)',
+            smoothRadius: 'var(--border-radius-2)',
             padding: 'var(--space-5)',
           }}
           justifyContent="center"

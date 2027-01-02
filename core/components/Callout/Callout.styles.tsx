@@ -34,7 +34,7 @@ export const StyledCallout = styled('aside', {
     maxWidth: '100%',
     overflowWrap: 'anywhere',
     padding: 'var(--callout-padding)',
-    borderRadius: 'var(--border-radius-2)',
+    smoothRadius: 'var(--border-radius-2)',
     color: 'var(--text-primary)',
     border: '1px solid transparent',
     background:
@@ -47,6 +47,7 @@ export const StyledCallout = styled('aside', {
       position: 'absolute',
       inset: '-1px',
       borderRadius: 'inherit',
+      cornerShape: 'inherit',
       padding: '1px',
       background:
         'radial-gradient(var(--callout-gradient-shape), oklch(from var(--callout-accent) l c h / 0.4), oklch(from var(--callout-accent) l c h / 0.1) 40%, oklch(from var(--callout-accent) l c h / 0) 75%), var(--border-color)',
@@ -61,6 +62,7 @@ export const StyledCallout = styled('aside', {
       position: 'absolute',
       inset: 0,
       borderRadius: 'inherit',
+      cornerShape: 'inherit',
       background:
         'repeating-linear-gradient(135deg, oklch(from var(--callout-accent) l c h / 0.08) 0px 1px, transparent 1px 6px)',
       maskImage:

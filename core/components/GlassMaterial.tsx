@@ -10,6 +10,7 @@ const glassMaterialPrimitives = {
 const GlassMaterial = styled('div', {
   base: {
     borderRadius: 'inherit',
+    cornerShape: 'inherit',
     position: 'absolute',
     top: 0,
     left: 0,

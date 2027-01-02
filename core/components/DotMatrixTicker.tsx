@@ -265,7 +265,7 @@ export const DotMatrixTicker = ({
         height: HEIGHT,
         padding: 0,
         overflow: 'hidden',
-        borderRadius: 'var(--border-radius-2)',
+        smoothRadius: 'var(--border-radius-2)',
         border: 'var(--hairline-width) solid var(--border-color)',
         backgroundColor: '#080c0c',
         backgroundImage:
@@ -298,6 +298,7 @@ export const DotMatrixTicker = ({
           inset: 0,
           pointerEvents: 'none',
           borderRadius: 'inherit',
+          cornerShape: 'inherit',
           boxShadow:
             'inset 0 var(--hairline-width) 0 rgba(255,255,255,0.12), inset 0 calc(-1 * var(--hairline-width)) 0 rgba(0,0,0,0.8)',
           background:

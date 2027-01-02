@@ -30,7 +30,7 @@ export const ImageFrame = styled('div', {
     overflow: 'hidden',
     lineHeight: 0,
     border: '2px solid var(--border-color)',
-    borderRadius: 'var(--border-radius-3)',
+    smoothRadius: 'var(--border-radius-3)',
   },
 });
 

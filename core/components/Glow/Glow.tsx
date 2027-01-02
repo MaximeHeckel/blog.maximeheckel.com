@@ -33,7 +33,7 @@ const StyledGlow = styled('div', {
     var(--blue-800) 95.81%
   )`,
     filter: 'blur(1px)',
-    borderRadius: 'var(--border-radius-1)',
+    smoothRadius: 'var(--border-radius-1)',
     position: 'absolute',
     top: '0px',
     left: '0px',

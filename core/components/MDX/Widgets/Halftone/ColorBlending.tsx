@@ -413,7 +413,7 @@ const ColorBlendingCanvas: React.FC<ColorBlendingProps> = ({
   return (
     <Box
       css={{
-        borderRadius: 'var(--border-radius-2)',
+        smoothRadius: 'var(--border-radius-2)',
         overflow: 'hidden',
         display: 'flex',
       }}

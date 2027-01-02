@@ -144,7 +144,7 @@ const AttributesVisualizer = () => {
                     background: 'var(--emphasis)',
                     color: 'var(--accent)',
                     border: '2px solid var(--accent)',
-                    borderRadius: 'var(--border-radius-1)',
+                    smoothRadius: 'var(--border-radius-1)',
                     height: '40px',
                     width: ITEM_SIZE * DIMENSION_ARRAY_ITEM,
                   }}
@@ -169,7 +169,7 @@ const AttributesVisualizer = () => {
                       <Box
                         css={{
                           position: 'absolute',
-                          borderRadius: 'var(--border-radius-1)',
+                          smoothRadius: 'var(--border-radius-1)',
                           padding: '4px 6px',
                           background: 'var(--accent)',
                           color: 'var(--background)',

@@ -321,7 +321,7 @@ export const BlobTracking = () => {
           position: 'relative',
           width: '100%',
           overflow: 'hidden',
-          borderRadius: 'var(--border-radius-2)',
+          smoothRadius: 'var(--border-radius-2)',
           backgroundColor: '#2282EF',
         }}
       >

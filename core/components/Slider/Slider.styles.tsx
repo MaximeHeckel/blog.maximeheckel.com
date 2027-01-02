@@ -5,6 +5,7 @@ import Box from '@core/components/Box';
 
 export const SliderRoot = styled(Slider.Root<number>, {
   base: {
+    smoothRadius: 'var(--slider-radius)',
     position: 'relative',
     display: 'flex',
     alignItems: 'center',
@@ -32,11 +33,11 @@ export const SliderRoot = styled(Slider.Root<number>, {
     size: {
       sm: {
         height: '34px',
-        borderRadius: '8px',
+        '--slider-radius': 'var(--border-radius-1)',
       },
       md: {
         height: '48px',
-        borderRadius: '12px',
+        '--slider-radius': 'var(--border-radius-2)',
       },
     },
   },
@@ -77,6 +78,7 @@ export const Track = styled(Slider.Track, {
 
 export const Indicator = styled(Slider.Indicator, {
   base: {
+    smoothRadius: 'var(--slider-radius)',
     userSelect: 'none',
     position: 'absolute',
 

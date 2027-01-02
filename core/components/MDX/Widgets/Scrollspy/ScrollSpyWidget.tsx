@@ -12,7 +12,7 @@ import useScrollSpy from './useScrollSpy';
 
 const BrowserWindow = styled('div', {
   base: {
-    borderRadius: 'var(--border-radius-1)',
+    smoothRadius: 'var(--border-radius-1)',
     width: '100%',
     boxShadow: Shadows[2],
   },
@@ -39,7 +39,9 @@ const BrowserHeader = styled('div', {
     justifyContent: 'space-between',
     boxShadow: `0px var(--hairline-width) 0px rgba(0, 0, 0, 0.15),
     inset 0px calc(-1 * var(--hairline-width)) 0px rgba(0, 0, 0, 0.05)`,
-    borderRadius: 'var(--border-radius-1) var(--border-radius-1) 0px 0px',
+    borderTopLeftRadius: 'inherit',
+    borderTopRightRadius: 'inherit',
+    cornerShape: 'inherit',
   },
 
   variants: {
@@ -56,7 +58,7 @@ const BrowserHeader = styled('div', {
 
 const SearchBar = styled('div', {
   base: {
-    borderRadius: '6px',
+    smoothRadius: '6px',
     height: '28px',
     minWidth: '150px',
     width: '50%',
@@ -116,7 +118,7 @@ const Section = styled('section', {
     justifyContent: 'center',
     alignItems: 'center',
     color: 'var(--text-primary)',
-    borderRadius: 'var(--border-radius-2)',
+    smoothRadius: 'var(--border-radius-2)',
     border: 'var(--hairline-width) solid var(--emphasis)',
   },
 

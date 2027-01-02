@@ -5,7 +5,7 @@ export const StyledInlineCode = styled('code', {
   base: {
     fontFamily: 'var(--font-mono-code)',
     lineHeight: '1.45rem',
-    borderRadius: 'var(--border-radius-1)',
+    smoothRadius: 'var(--border-radius-1)',
     backgroundColor: 'var(--foreground)',
     color: 'var(--token-punctuation)',
     padding: '2px 6px',

@@ -21,7 +21,7 @@ const Action = styled('button', {
     color: 'var(--text-primary)',
     border:
       'var(--hairline-width) solid oklch(from var(--text-primary) l c h / 0.12)',
-    borderRadius: 'var(--border-radius-2)',
+    smoothRadius: 'var(--border-radius-2)',
     padding: 'var(--space-2) var(--space-3)',
     fontFamily: 'inherit',
     fontSize: 'var(--font-size-1)',

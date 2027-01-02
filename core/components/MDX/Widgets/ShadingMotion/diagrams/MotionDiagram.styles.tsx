@@ -159,7 +159,7 @@ export const FlowMode = styled('button', {
     textTransform: 'uppercase',
     paddingInline: '9px',
     height: '34px',
-    borderRadius: 'var(--border-radius-1)',
+    smoothRadius: 'var(--border-radius-1)',
     color: 'var(--text-tertiary)',
     cursor: 'pointer',
     background: 'transparent',
