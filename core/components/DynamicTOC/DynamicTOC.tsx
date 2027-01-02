@@ -1,12 +1,12 @@
 import {
   AnimatePresence,
+  addScaleCorrector,
   motion,
-  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
 } from 'motion/react';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 
 import Box from '@core/components/Box';
 import Flex from '@core/components/Flex';
@@ -19,6 +19,16 @@ import { usePressActivation } from '@core/hooks/usePressActivation';
 import { glassBorderShine } from '../GlassBorder.styles';
 import { MiniProgressCircular } from './MiniProgressCircular';
 import { useIntersectionObserver } from './useIntersectionObserver';
+
+const borderStyle = { '--toc-scale-y': 1 };
+
+// Draw the shine at the visible height and undo the panel's layout scale.
+// Scaling the mask padding instead can round its thin edge down to zero.
+addScaleCorrector({
+  '--toc-scale-y': {
+    correct: (_, { projectionDelta }) => projectionDelta?.y.scale ?? 1,
+  },
+});
 
 const ToC = (props: {
   ids: Array<{ id: string; title: string }>;
@@ -146,13 +156,24 @@ const ToC = (props: {
   );
 };
 
-const DynamicTOC = (props: {
+interface DynamicTOCProps {
   title: string;
   ids: Array<{ id: string; title: string }>;
-}) => {
-  const { title, ids } = props;
+  expanded: boolean;
+  returningToDock: boolean;
+  onExpandedChange: (expanded: boolean) => void;
+  onCollapseComplete: () => void;
+}
+
+const DynamicTOC = ({
+  title,
+  ids,
+  expanded,
+  returningToDock,
+  onExpandedChange,
+  onCollapseComplete,
+}: DynamicTOCProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [expanded, setExpanded] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const shouldReduceMotion = useReducedMotion();
@@ -166,13 +187,13 @@ const DynamicTOC = (props: {
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (expanded && !ref.current?.contains(event.target as Node)) {
-        setExpanded(false);
+        onExpandedChange(false);
       }
     };
 
     const handleEscKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && expanded) {
-        setExpanded(false);
+        onExpandedChange(false);
       }
     };
 
@@ -188,19 +209,7 @@ const DynamicTOC = (props: {
       document.removeEventListener('click', handleClickOutside);
       document.removeEventListener('keydown', handleEscKey);
     };
-  }, [expanded]);
-
-  useMotionValueEvent(scrollYProgress, 'change', () => {
-    const hasReachedBottom =
-      window.innerHeight + window.scrollY >=
-      document.documentElement.scrollHeight - 150;
-
-    const hasReachedTop = window.scrollY <= 150;
-
-    if (hasReachedBottom || hasReachedTop) {
-      setExpanded(false);
-    }
-  });
+  }, [expanded, onExpandedChange]);
 
   const content = useMemo(() => {
     switch (expanded) {
@@ -220,15 +229,22 @@ const DynamicTOC = (props: {
       <Flex
         as={motion.div}
         layout
+        onLayoutAnimationComplete={expanded ? undefined : onCollapseComplete}
         ref={ref}
         alignItems="start"
         justifyContent="start"
         direction="column"
         tabIndex={0}
         role="button"
+        inert={returningToDock}
         aria-expanded={expanded}
         css={{
-          ...glassBorderShine,
+          '&::before': {
+            ...glassBorderShine['&::before'],
+            height: 'calc(100% * var(--toc-scale-y, 1))',
+            transformOrigin: 'top',
+            transform: 'scaleY(calc(1 / var(--toc-scale-y, 1)))',
+          },
           '--glass-border-base': 'oklch(from var(--gray-1100) l c h / 8%)',
           overflow: 'hidden',
           position: 'relative',
@@ -248,18 +264,18 @@ const DynamicTOC = (props: {
           },
         }}
         onClick={() => {
-          setExpanded(!expanded);
+          onExpandedChange(!expanded);
         }}
         onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
           if (event.key === 'Enter') {
-            setExpanded(!expanded);
+            onExpandedChange(!expanded);
           }
         }}
         whileTap={{
           scale: expanded ? 1 : 0.9,
         }}
         whileHover={{
-          scale: expanded ? 1 : 1.1,
+          scale: expanded || returningToDock ? 1 : 1.1,
         }}
         transition={
           shouldReduceMotion
@@ -273,6 +289,8 @@ const DynamicTOC = (props: {
               }
         }
         style={{
+          ...borderStyle,
+          originY: 0,
           borderRadius: expanded ? 16 : 12,
           // Preserve the original inset now that the border is an overlay.
           padding: expanded
@@ -294,23 +312,6 @@ const DynamicTOC = (props: {
                   bounce: expanded ? 0.35 : 0.25,
                 }
           }
-          initial={{
-            scale: 0.9,
-            opacity: 0,
-            filter: 'blur(5px)',
-            originX: 0.5,
-            originY: 0.5,
-          }}
-          animate={{
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)',
-            originX: 0.5,
-            originY: 0.5,
-            transition: {
-              delay: 0.05,
-            },
-          }}
           style={{
             display: 'flex',
             alignItems: 'start',

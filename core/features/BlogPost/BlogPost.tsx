@@ -3,13 +3,20 @@ import { format } from 'date-fns';
 import {
   AnimatePresence,
   motion,
+  useIsPresent,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
 } from 'motion/react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { css } from 'styled-system/css';
 import { Post, ReadingTime } from 'types/post';
 
@@ -20,6 +27,7 @@ import { Dock } from '@core/components/Dock';
 import { DynamicTOC } from '@core/components/DynamicTOC';
 import Flex from '@core/components/Flex';
 import Footer from '@core/components/Footer/Footer';
+import { glassMaterialPrimitives } from '@core/components/GlassMaterial';
 import Grid from '@core/components/Grid';
 import Headline from '@core/components/Headline';
 import Icon from '@core/components/Icon';
@@ -30,32 +38,77 @@ import { useSkipArticlesScrambleWhenLeavingPost } from '@core/hooks/useArticlesS
 
 import { Footnote } from './Footnote';
 
+// While the wrapper fades, it has to supply the glass backdrop for its children.
+const backdropFilter = glassMaterialPrimitives['backdrop-filter'];
+const blurred = { opacity: 0, filter: 'blur(6px)', backdropFilter };
+
+const HeaderFade = ({ children }: React.PropsWithChildren) => {
+  const isPresent = useIsPresent();
+
+  return (
+    <Box
+      as={motion.div}
+      css={{ pointerEvents: 'auto', borderRadius: 'var(--border-radius-2)' }}
+      inert={!isPresent}
+      initial={blurred}
+      animate={{
+        opacity: 1,
+        filter: 'blur(0px)',
+        backdropFilter,
+        transitionEnd: { filter: 'none', backdropFilter: 'none' },
+      }}
+      exit={{
+        ...blurred,
+        transition: {
+          default: { duration: 0.32, ease: [0.45, 0, 0.55, 1] },
+          backdropFilter: { duration: 0 },
+        },
+      }}
+      transition={{ duration: 0.46, ease: [0.25, 0.6, 0.3, 1] }}
+    >
+      {children}
+    </Box>
+  );
+};
+
+type TocState = 'compact' | 'expanded' | 'collapsing';
+
 const Header = (props: {
   title: string;
   ids: Array<{ id: string; title: string }>;
 }) => {
   const { title, ids } = props;
   const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
-
   const shouldReduceMotion = useReducedMotion();
+  const [reading, setReading] = useState(false);
+  const [tocState, setTocState] = useState<TocState>('compact');
+
+  const setExpanded = useCallback(
+    (expanded: boolean) => {
+      setTocState((state) => {
+        if (expanded) return 'expanded';
+        if (state !== 'expanded') return state;
+
+        return shouldReduceMotion ? 'compact' : 'collapsing';
+      });
+    },
+    [shouldReduceMotion]
+  );
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    const hasReachedBottom =
-      window.innerHeight + window.scrollY >=
-      document.documentElement.scrollHeight - 100;
+    const remaining =
+      document.documentElement.scrollHeight - window.innerHeight - latest;
 
-    switch (true) {
-      case hasReachedBottom:
-        setHidden(false);
-        break;
-      case latest > 250:
-        setHidden(true);
-        break;
-      default:
-        setHidden(false);
+    setReading(latest > 250 && remaining > 100);
+
+    if (latest <= 250 || remaining <= 150) {
+      setExpanded(false);
     }
   });
+
+  // Keep the TOC mounted at full opacity until its own layout has settled.
+  const showTOC = reading || tocState !== 'compact';
+  const fadeKey = shouldReduceMotion ? 'static' : showTOC ? 'toc' : 'dock';
 
   return (
     <Box
@@ -77,70 +130,24 @@ const Header = (props: {
       <Grid templateColumns="auto 1fr auto" gapY={3}>
         <Grid.Item col={2} justifySelf="center">
           <AnimatePresence initial={false} mode="wait">
-            {hidden ? (
-              <Box
-                as={motion.div}
-                key="dynamic-island"
-                css={{ pointerEvents: 'auto' }}
-                variants={{
-                  visible: {
-                    y: 0,
-                    transition: shouldReduceMotion
-                      ? {
-                          duration: 0,
-                        }
-                      : {
-                          delay: 0.1,
-                          type: 'spring',
-                          bounce: 0.4,
-                        },
-                  },
-                  hidden: {
-                    y: -68,
-                    transition: shouldReduceMotion
-                      ? {
-                          duration: 0,
-                        }
-                      : {
-                          delay: 0.4,
-                          type: 'spring',
-                          bounce: 0.4,
-                        },
-                  },
-                }}
-                exit="hidden"
-                initial="hidden"
-                animate="visible"
-              >
-                <DynamicTOC title={title} ids={ids} />
-              </Box>
-            ) : (
-              <Box
-                as={motion.div}
-                key="dock"
-                css={{ pointerEvents: 'auto' }}
-                variants={{
-                  visible: { y: 0 },
-                  hidden: { y: -68 },
-                }}
-                exit="hidden"
-                initial="hidden"
-                animate="visible"
-                transition={
-                  shouldReduceMotion
-                    ? {
-                        duration: 0,
-                      }
-                    : {
-                        type: 'spring',
-                        bounce: 0.4,
-                        delay: 0.1,
-                      }
-                }
-              >
+            <HeaderFade key={fadeKey}>
+              {showTOC ? (
+                <DynamicTOC
+                  title={title}
+                  ids={ids}
+                  returningToDock={!reading}
+                  expanded={tocState === 'expanded'}
+                  onExpandedChange={setExpanded}
+                  onCollapseComplete={() => {
+                    setTocState((state) =>
+                      state === 'collapsing' ? 'compact' : state
+                    );
+                  }}
+                />
+              ) : (
                 <Dock />
-              </Box>
-            )}
+              )}
+            </HeaderFade>
           </AnimatePresence>
         </Grid.Item>
       </Grid>
