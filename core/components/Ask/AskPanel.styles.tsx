@@ -4,13 +4,13 @@ import { IconButton } from '@core/components/Button';
 
 // Keep the inset surfaces in the same family as the callout's gradient border.
 const insetSurfaceBorder = {
-  border: '1px solid transparent',
+  border: 'var(--hairline-width) solid transparent',
   '&::before': {
     content: '""',
     position: 'absolute',
-    inset: '-1px',
+    inset: 'calc(-1 * var(--hairline-width))',
     borderRadius: 'inherit',
-    padding: '1px',
+    padding: 'var(--hairline-width)',
     background:
       'radial-gradient(ellipse 90% 100% at 50% 0%, oklch(from var(--text-primary) l c h / 12%), oklch(from var(--text-primary) l c h / 2.25%) 65%, transparent 100%), var(--border-color)',
     mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
@@ -27,7 +27,7 @@ export const ComposerSurface = styled('div', {
     position: 'relative',
     // Reserve the surface inset even when there is no attached context.
     padding: 'var(--composer-surface-inset)',
-    border: '1px solid transparent',
+    border: 'var(--hairline-width) solid transparent',
     borderRadius: 'var(--composer-surface-radius)',
   },
   variants: {
@@ -55,7 +55,7 @@ export const Composer = styled('form', {
     flexDirection: 'column',
     padding: 'var(--space-1) var(--space-2)',
     borderRadius:
-      'calc(var(--composer-surface-radius) - var(--composer-surface-inset) - 1px)',
+      'calc(var(--composer-surface-radius) - var(--composer-surface-inset) - var(--hairline-width))',
     background:
       'linear-gradient(oklch(from var(--text-primary) l c h / 3%), transparent), var(--card-background)',
     ...insetSurfaceBorder,

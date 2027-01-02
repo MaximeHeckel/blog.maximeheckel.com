@@ -65,8 +65,8 @@ const Cell = (props: CellProps) => {
               zIndex: 2,
             }
           : {
-              borderBottom: '1px solid var(--gray-700)',
-              borderLeft: '1px solid var(--gray-700)',
+              borderBottom: 'var(--hairline-width) solid var(--gray-700)',
+              borderLeft: 'var(--hairline-width) solid var(--gray-700)',
             }),
       }}
       justifyContent="center"
@@ -330,8 +330,8 @@ const KuwaharaVisualizer = () => {
         </Flex>
         <Grid
           css={{
-            borderTop: '1px solid var(--gray-700)',
-            borderRight: '1px solid var(--gray-700)',
+            borderTop: 'var(--hairline-width) solid var(--gray-700)',
+            borderRight: 'var(--hairline-width) solid var(--gray-700)',
             width: '100%',
             position: 'relative',
           }}

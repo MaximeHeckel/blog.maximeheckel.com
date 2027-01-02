@@ -106,7 +106,7 @@ export const FrameKey = styled('span', {
         color: 'var(--text-secondary)',
         '&::before': {
           background: 'transparent',
-          border: '1px dashed currentColor',
+          border: 'var(--hairline-width) dashed currentColor',
         },
       },
     },

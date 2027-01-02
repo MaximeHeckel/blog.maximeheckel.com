@@ -17,7 +17,8 @@ export const StyledRadio = styled('input', {
 
     // TODO: Custom token "round"?
     borderRadius: '50%',
-    border: '1px solid var(--border-color, var(--input-border))',
+    border:
+      'var(--hairline-width) solid var(--border-color, var(--input-border))',
     background: 'var(--background, var(--input-background))',
     boxShadow: 'var(--shadow, none)',
     transition: 'background 0.3s, border-color 0.3s, box-shadow 0.2s',
@@ -28,8 +29,8 @@ export const StyledRadio = styled('input', {
       content: '""',
       display: 'block',
       position: 'absolute',
-      left: 0,
-      top: 0,
+      inset: 0,
+      margin: 'auto',
       transition:
         'transform var(--d-t, 0.3s) var(--d-t-e, ease), opacity var(--d-o, 0.2s)',
       width: '22px',

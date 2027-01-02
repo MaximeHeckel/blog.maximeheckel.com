@@ -32,7 +32,7 @@ export const Window = styled(CardWrapper, {
     transformOrigin: 'top left',
     boxSizing: 'border-box',
     color: 'var(--text-primary)',
-    border: '1px solid transparent !important',
+    border: 'var(--hairline-width) solid transparent !important',
     boxShadow:
       '0 24px 64px -12px oklch(0% 0 0 / 40%), 0 4px 12px oklch(0% 0 0 / 16%)',
     // The callout's masked border, with a neutral highlight along the top rim.
@@ -41,7 +41,7 @@ export const Window = styled(CardWrapper, {
       position: 'absolute',
       inset: 0,
       borderRadius: 'inherit',
-      padding: '1px',
+      padding: 'var(--hairline-width)',
       background:
         'radial-gradient(ellipse 90% 80% at 50% 0%, oklch(from var(--text-primary) l c h / 18%), oklch(from var(--text-primary) l c h / 4.5%) 55%, transparent 100%), var(--border-color)',
       mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
@@ -110,7 +110,8 @@ export const LatestButton = styled(motion.button, {
     height: '32px',
     padding: 0,
     borderRadius: '50%',
-    border: '1px solid oklch(from var(--text-primary) l c h / 12%)',
+    border:
+      'var(--hairline-width) solid oklch(from var(--text-primary) l c h / 12%)',
     background: 'var(--background)',
     color: 'var(--text-primary)',
     fontFamily: 'inherit',

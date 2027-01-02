@@ -54,7 +54,7 @@ export const Form = styled('form', {
     fontSize: '14px',
 
     '& select': {
-      border: '1px solid var(--accent)',
+      border: 'var(--hairline-width) solid var(--accent)',
       boxShadow: 'none',
       backgroundColor: 'var(--emphasis)',
       color: 'var(--accent)',

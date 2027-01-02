@@ -116,7 +116,7 @@ export const StyledAnchor = styled('a', {
     },
     underline: {
       true: {
-        borderBottom: '1px solid',
+        borderBottom: 'var(--hairline-width) solid',
         borderColor: 'var(--anchor-border-color, transparent)',
 
         '--hover-color': 'unset',

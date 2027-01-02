@@ -271,7 +271,8 @@ export const DotMatrixTicker = ({
         backgroundImage:
           'radial-gradient(circle, rgba(180, 210, 200, 0.07) 1px, transparent 1.2px)',
         backgroundSize: `${PITCH}px ${PITCH}px`,
-        boxShadow: 'inset 0 2px 5px #000, 0 1px 0 rgba(255,255,255,0.06)',
+        boxShadow:
+          'inset 0 2px 5px #000, 0 var(--hairline-width) 0 rgba(255,255,255,0.06)',
         cursor: color ? 'default' : 'pointer',
         '&:focus-visible': {
           outline: '2px solid var(--blue-700)',
@@ -298,7 +299,7 @@ export const DotMatrixTicker = ({
           pointerEvents: 'none',
           borderRadius: 'inherit',
           boxShadow:
-            'inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -1px 0 rgba(0,0,0,0.8)',
+            'inset 0 var(--hairline-width) 0 rgba(255,255,255,0.12), inset 0 calc(-1 * var(--hairline-width)) 0 rgba(0,0,0,0.8)',
           background:
             'linear-gradient(to bottom, rgba(200,200,200,0.17) 0%, rgba(200,200,200,0.035) 15%, transparent 40%, transparent 60%, rgba(200,200,200,0.05) 85%, rgba(200,200,200,0.07) 100%), linear-gradient(90deg, rgba(0,0,0,0.5), transparent 5%, transparent 95%, rgba(0,0,0,0.5))',
         },

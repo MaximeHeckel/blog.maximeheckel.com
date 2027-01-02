@@ -21,7 +21,7 @@ const TabsSharedLayoutAnimation = () => {
         background: 'var(--card-background)',
         borderRadius: 'var(--border-radius-1)',
         width: 'fit-content',
-        border: '1px solid var(--border-color)',
+        border: 'var(--hairline-width) solid var(--border-color)',
       }}
       gap={6}
       onMouseLeave={() => setFocused(null)}

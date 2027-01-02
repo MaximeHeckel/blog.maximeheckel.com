@@ -14,7 +14,7 @@ const FootnoteRef = styled(Box, {
     borderRadius: 'var(--border-radius-0)',
     fontFamily: 'var(--font-mono)',
     fontVariantNumeric: 'tabular-nums',
-    border: '1px solid transparent',
+    border: 'var(--hairline-width) solid transparent',
     color: 'var(--text-tertiary)',
     width: 'var(--fit-content)',
     padding: '1px',
@@ -33,12 +33,12 @@ const FootnoteRef = styled(Box, {
     },
 
     '&:focus-within': {
-      border: '1px solid var(--hyperlink)',
+      borderColor: 'var(--hyperlink)',
       color: 'var(--hyperlink)',
     },
 
     '&:hover': {
-      border: '1px solid var(--hyperlink)',
+      borderColor: 'var(--hyperlink)',
       color: 'var(--hyperlink)',
     },
   },

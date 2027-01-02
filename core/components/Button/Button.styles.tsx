@@ -154,7 +154,7 @@ export const StyledIconButton = styled('button', {
     borderRadius: 'var(--corner, var(--border-radius-1))',
     boxShadow: 'var(--shadow, none)',
     border:
-      'var(--border-thickness, 1px) solid var(--border-color, oklch(from var(--border-color) l c h / 60%))',
+      'var(--border-thickness, var(--hairline-width)) solid var(--border-color, oklch(from var(--border-color) l c h / 60%))',
 
     transition:
       'box-shadow 0.3s ease, border 0.2s, border-color 0.2s, color 0.3s ease, background 0.3s ease, transform 0.2s',
